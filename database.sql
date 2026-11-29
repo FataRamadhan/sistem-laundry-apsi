@@ -55,6 +55,7 @@ CREATE TABLE `pesanan` (
   `jenis_layanan` VARCHAR(50) NOT NULL,
   `lama_pengerjaan` VARCHAR(50) NOT NULL,
   `total_harga` DECIMAL(12,2) NOT NULL,
+  `foto` VARCHAR(255) DEFAULT NULL,
   `status_pengerjaan` ENUM('Diterima', 'Dicuci', 'Disetrika', 'Siap Diambil/Diantar', 'Selesai') NOT NULL DEFAULT 'Diterima',
   `waktu_pembaruan` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT `fk_pesanan_pelanggan` FOREIGN KEY (`pelanggan_id`) REFERENCES `pelanggan` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
@@ -129,10 +130,10 @@ INSERT INTO `pelanggan` (`id`, `nama`, `no_hp`, `alamat`, `created_at`) VALUES
 (1, 'Budi Santoso', '081234567890', 'Jl. Margonda Raya No. 45, Depok', '2026-11-20 09:00:00'),
 (2, 'Siti Aminah', '085678901234', 'Jl. Akses UI No. 12, Kelapa Dua', '2026-11-21 10:15:00');
 
--- Pesanan Contoh (D2)
-INSERT INTO `pesanan` (`id`, `no_pesanan`, `pelanggan_id`, `tanggal_titip`, `berat`, `jenis_layanan`, `lama_pengerjaan`, `total_harga`, `status_pengerjaan`, `waktu_pembaruan`) VALUES
-(1, 'LND-20261120-001', 1, '2026-11-20', 3.50, 'Cuci Komplit', 'Reguler (2 Hari)', 24500.00, 'Dicuci', '2026-11-21 11:00:00'),
-(2, 'LND-20261121-002', 2, '2026-11-21', 2.00, 'Cuci Kering', 'Kilat (1 Hari)', 16000.00, 'Diterima', '2026-11-21 10:15:00');
+-- Pesanan Contoh (Raisya Laundry)
+INSERT INTO `pesanan` (`id`, `no_pesanan`, `pelanggan_id`, `tanggal_titip`, `berat`, `jenis_layanan`, `lama_pengerjaan`, `total_harga`, `foto`, `status_pengerjaan`, `waktu_pembaruan`) VALUES
+(1, 'LND-20261120-001', 1, '2026-11-20', 3.50, 'Reguler (2 Hari)', '2 Hari', 21000.00, NULL, 'Dicuci', '2026-11-21 11:00:00'),
+(2, 'LND-20261121-002', 2, '2026-11-21', 2.00, 'Kilat (1 Hari)', '1 Hari', 14000.00, NULL, 'Diterima', '2026-11-21 10:15:00');
 
 -- Rincian Item Cucian Contoh (D3)
 INSERT INTO `rincian_item` (`pesanan_id`, `jenis`, `jumlah`, `ciri_barang`) VALUES

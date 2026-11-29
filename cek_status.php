@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Cek Status Laundry - Pelacakan Publik</title>
+    <title>Nota Digital & Cek Status - Raisya Laundry</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -125,8 +125,8 @@
                     <i class="fa-solid fa-shirt text-base"></i>
                 </div>
                 <div>
-                    <h1 class="text-base font-bold leading-tight">LaundryCare</h1>
-                    <p class="text-[11px] text-blue-100 font-medium">Pelacakan Status Pesanan (Publik)</p>
+                    <h1 class="text-base font-bold leading-tight">Raisya Laundry</h1>
+                    <p class="text-[11px] text-blue-100 font-medium">Nota Digital & Status Cucian</p>
                 </div>
             </div>
             <a href="index.php" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition font-semibold flex items-center space-x-1 active:scale-95">
@@ -138,7 +138,7 @@
 
     <!-- CONTENT SCROLLABLE AREA -->
     <main class="flex-1 overflow-y-auto p-4 hide-scrollbar relative bg-slate-50/50 pb-8">
-        <!-- Form Pencarian Publik (Proses 4.0) -->
+        <!-- Form Pencarian Publik -->
         <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs mb-5">
             <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center">
                 <i class="fa-solid fa-qrcode text-blue-600 mr-2"></i> Lacak Status Laundry Anda
@@ -208,9 +208,15 @@
 
         <!-- Order Result Card -->
         <div id="resultCard" class="hidden space-y-4">
-            <!-- Header Ringkasan Pesanan -->
-            <div class="bg-white border border-slate-200/80 rounded-3xl p-4 shadow-xs">
-                <div class="flex items-center justify-between mb-2">
+            <!-- Informasi Nota Digital -->
+            <div class="bg-white border border-slate-200/80 rounded-3xl p-4 shadow-xs space-y-3">
+                <div class="text-center border-b border-dashed border-slate-200 pb-2.5">
+                    <h3 class="text-sm font-extrabold text-slate-800 tracking-tight">NOTA DIGITAL RAISYA LAUNDRY</h3>
+                    <p class="text-[10px] text-slate-500">Jl. Regalia RT. 06/04 No. 14 Kel. Susukan Kec. Ciracas Jakarta Timur</p>
+                    <p class="text-[10px] text-slate-500">HP / WA: 0857-7056-1561</p>
+                </div>
+
+                <div class="flex items-center justify-between">
                     <span class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200" id="resNoPesanan">
                         -
                     </span>
@@ -218,13 +224,50 @@
                         -
                     </span>
                 </div>
-                <h3 class="text-sm font-bold text-slate-800" id="resNamaPelanggan">-</h3>
-                <p class="text-xs text-slate-500" id="resDetailLayanan">-</p>
 
-                <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/80 text-xs space-y-1.5">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Nomor Pesanan</span>
+                        <span class="font-mono font-bold text-slate-800" id="notaDigitalNoPesanan">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Nama Pelanggan</span>
+                        <span class="font-bold text-slate-800" id="notaDigitalNama">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Tanggal Masuk</span>
+                        <span class="font-medium text-slate-700" id="notaDigitalTanggalMasuk">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Jenis Layanan</span>
+                        <span class="font-semibold text-slate-800" id="notaDigitalJenisLayanan">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Berat Cucian</span>
+                        <span class="font-bold text-slate-800" id="notaDigitalBerat">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Estimasi Selesai</span>
+                        <span class="font-semibold text-blue-700" id="notaDigitalEstimasi">-</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-sm font-bold">
+                        <span class="text-slate-700">Total Pembayaran</span>
+                        <span class="text-blue-700 font-extrabold" id="notaDigitalTotal">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="pt-1 flex items-center justify-between text-[11px]">
                     <span class="text-slate-400">Pembaruan Terakhir:</span>
                     <span class="font-semibold text-slate-700" id="resWaktuPembaruan">-</span>
                 </div>
+            </div>
+
+            <!-- Foto Bukti Cucian (Jika Ada) -->
+            <div id="fotoPesananCard" class="hidden bg-white border border-slate-200/80 rounded-3xl p-4 shadow-xs space-y-2">
+                <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center">
+                    <i class="fa-solid fa-camera text-blue-600 mr-2"></i> Foto Bukti Cucian
+                </h4>
+                <img id="fotoPesananImg" src="" alt="Foto Bukti Cucian" class="w-full max-h-52 object-cover rounded-2xl border border-slate-200">
             </div>
 
             <!-- Progress Timeline Pengerjaan Baku Sesuai DFD -->
@@ -255,10 +298,10 @@
                 </div>
             </div>
 
-            <!-- Rincian Item Cucian (D3) Jika Ada -->
+            <!-- Rincian Item Cucian Jika Ada -->
             <div id="rincianItemCard" class="hidden bg-white border border-slate-200/80 rounded-3xl p-4 shadow-xs">
                 <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2.5 flex items-center">
-                    <i class="fa-solid fa-list-check text-blue-600 mr-2"></i> Rincian Item Cucian (D3)
+                    <i class="fa-solid fa-list-check text-blue-600 mr-2"></i> Rincian Item Cucian
                 </h4>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
@@ -437,9 +480,25 @@
     function renderOrderData(order) {
         document.getElementById('resNoPesanan').innerText = order.no_pesanan;
         document.getElementById('resBadgeStatus').innerText = order.status_pengerjaan;
-        document.getElementById('resNamaPelanggan').innerText = order.nama_pelanggan;
-        document.getElementById('resDetailLayanan').innerText = `${order.jenis_layanan} (${order.berat} kg) • ${order.lama_pengerjaan}`;
+        document.getElementById('notaDigitalNoPesanan').innerText = order.no_pesanan;
+        document.getElementById('notaDigitalNama').innerText = order.nama_pelanggan;
+        document.getElementById('notaDigitalTanggalMasuk').innerText = order.tanggal_titip;
+        document.getElementById('notaDigitalJenisLayanan').innerText = order.jenis_layanan;
+        document.getElementById('notaDigitalBerat').innerText = `${order.berat} kg`;
+        document.getElementById('notaDigitalEstimasi').innerText = order.estimasi_selesai || order.lama_pengerjaan;
+        document.getElementById('notaDigitalTotal').innerText = 'Rp ' + Number(order.total_harga || 0).toLocaleString('id-ID');
         document.getElementById('resWaktuPembaruan').innerText = order.waktu_pembaruan;
+
+        // Foto Bukti Cucian (Jika Ada)
+        const fotoCard = document.getElementById('fotoPesananCard');
+        const fotoImg = document.getElementById('fotoPesananImg');
+        if (order.foto) {
+            fotoCard.classList.remove('hidden');
+            fotoImg.src = 'uploads/' + encodeURIComponent(order.foto);
+        } else {
+            fotoCard.classList.add('hidden');
+            fotoImg.src = '';
+        }
 
         // Render Timeline
         const currentIdx = STATUS_FLOW.findIndex(s => s.key === order.status_pengerjaan);

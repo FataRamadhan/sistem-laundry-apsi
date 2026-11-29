@@ -1,14 +1,15 @@
 <?php
-// index.php - Sistem Pengelolaan Laundry Mobile-First Web App (DFD Revisi Kelompok 2)
+// index.php - Aplikasi Pengelolaan Raisya Laundry (Mobile-First Web App)
 require_once __DIR__ . '/config.php';
 $currentUser = getCurrentUser();
+$appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Sistem Pengelolaan Laundry - Mobile App</title>
+    <title>Raisya Laundry - Sistem Pengelolaan Laundry</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -156,8 +157,8 @@ $currentUser = getCurrentUser();
                     <i class="fa-solid fa-soap text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="text-base font-bold tracking-tight">LaundryCare</h1>
-                    <p class="text-[11px] text-blue-100 font-medium">Pengelolaan Laundry Mobile-First</p>
+                    <h1 class="text-base font-bold tracking-tight">Raisya Laundry</h1>
+                    <p class="text-[11px] text-blue-100 font-medium">Bersih, Wangi & Rapih</p>
                 </div>
             </div>
 
@@ -194,9 +195,9 @@ $currentUser = getCurrentUser();
                 <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl mx-auto flex items-center justify-center text-2xl shadow-sm border border-blue-100">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h2 class="text-xl font-bold text-slate-800">Masuk ke Sistem</h2>
+                <h2 class="text-xl font-bold text-slate-800">Masuk ke Raisya Laundry</h2>
                 <p class="text-xs text-slate-500 max-w-xs mx-auto">
-                    Khusus Pemilik (A-01) & Petugas Operasional (A-02). Pelanggan tidak memerlukan login.
+                    Khusus Pemilik & Petugas Operasional. Pelanggan dapat langsung cek status cucian tanpa login.
                 </p>
             </div>
 
@@ -239,32 +240,190 @@ $currentUser = getCurrentUser();
             <div class="text-center pt-2">
                 <a href="cek_status.php" class="inline-flex items-center space-x-1.5 text-xs text-blue-600 hover:text-blue-800 font-semibold bg-blue-50 hover:bg-blue-100 px-4 py-2.5 rounded-full transition active:scale-95 shadow-xs">
                     <i class="fa-solid fa-eye"></i>
-                    <span>Pelanggan? Klik Cek Status Tanpa Login (Proses 4.0)</span>
+                    <span>Pelanggan? Cek Status Cucian Tanpa Login</span>
                 </a>
             </div>
         </div>
 
         <?php else: ?>
         <!-- ========================================================== -->
-        <!-- DASHBOARD APLIKASI (LOGIN BERHASIL) -->
+        <!-- HALAMAN DASHBOARD (TAMPILAN AWAL SETELAH LOGIN)            -->
         <!-- ========================================================== -->
+        <section id="tabDashboard" class="space-y-4">
+            <!-- Greeting Banner -->
+            <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 text-white p-4 rounded-2xl shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] text-blue-100 font-medium">Selamat Datang,</p>
+                        <h2 class="text-base font-bold leading-tight"><?= htmlspecialchars($currentUser['username']) ?></h2>
+                        <span class="inline-block mt-1 text-[10px] bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">
+                            <?= htmlspecialchars($currentUser['peran']) ?> • Raisya Laundry
+                        </span>
+                    </div>
+                    <button onclick="loadDashboard()" title="Segarkan Dashboard" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition active:scale-95">
+                        <i class="fa-solid fa-rotate-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
 
-        <!-- TAB 1: PROSES 1.0 CATAT PESANAN (KHUSUS PEMILIK) -->
-        <section id="tabProses1" class="space-y-4 <?= ($currentUser['peran'] !== 'Pemilik') ? 'hidden' : '' ?>">
+            <!-- Ringkasan Status Cucian -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] font-semibold text-slate-500">Masuk Hari Ini</span>
+                        <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-calendar-day"></i>
+                        </span>
+                    </div>
+                    <p class="text-xl font-extrabold text-slate-800" id="dashHariIni">0</p>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] font-semibold text-slate-500">Perlu Dicuci</span>
+                        <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </span>
+                    </div>
+                    <p class="text-xl font-extrabold text-amber-600" id="dashPerluDicuci">0</p>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] font-semibold text-slate-500">Sedang Diproses</span>
+                        <span class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-soap"></i>
+                        </span>
+                    </div>
+                    <p class="text-xl font-extrabold text-cyan-700" id="dashDiproses">0</p>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] font-semibold text-slate-500">Siap Diambil/Antar</span>
+                        <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </span>
+                    </div>
+                    <p class="text-xl font-extrabold text-emerald-600" id="dashSiapDiambil">0</p>
+                </div>
+            </div>
+
+            <?php if ($currentUser['peran'] === 'Pemilik'): ?>
+            <!-- Ringkasan Omzet (Khusus Pemilik) -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center">
+                    <i class="fa-solid fa-wallet text-emerald-600 mr-1.5"></i> Ringkasan Pendapatan
+                </h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-emerald-50/70 border border-emerald-200/70 rounded-xl p-2.5">
+                        <span class="text-[10px] font-semibold text-emerald-700 block">Hari Ini</span>
+                        <span class="text-sm font-extrabold text-emerald-800" id="dashOmzetHari">Rp 0</span>
+                    </div>
+                    <div class="bg-blue-50/70 border border-blue-200/70 rounded-xl p-2.5">
+                        <span class="text-[10px] font-semibold text-blue-700 block">Bulan Ini</span>
+                        <span class="text-sm font-extrabold text-blue-800" id="dashOmzetBulan">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Cepat Pemilik -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Menu Cepat</h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="switchTab('tabProses1')" class="p-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Catat Pesanan</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tabProses2')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Cari Pesanan</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tabProses3')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Kelola Status</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tabProses5')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>Barang Tertinggal</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Download Database ke Google Sheet (Ramah Pemula) -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2.5">
+                <div class="flex items-start space-x-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base flex-shrink-0">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold text-emerald-900">Simpan Data ke Google Sheet</h3>
+                        <p class="text-[11px] text-emerald-700 leading-relaxed">
+                            Download data pesanan atau pelanggan untuk dibuka dengan mudah di Google Sheet / Excel.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="api/export.php?type=pesanan" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center justify-center space-x-1.5 shadow-xs active:scale-95 transition">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Data Pesanan</span>
+                    </a>
+                    <a href="api/export.php?type=pelanggan" class="py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-[11px] flex items-center justify-center space-x-1.5 active:scale-95 transition">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Data Pelanggan</span>
+                    </a>
+                </div>
+                <p class="text-[10px] text-emerald-700/90 bg-white/70 rounded-xl p-2 border border-emerald-200/60 leading-relaxed">
+                    <strong>Cara buka di Google Sheet:</strong> Klik tombol Download di atas &rarr; buka <em>Google Sheets</em> &rarr; pilih <strong>File &rarr; Impor &rarr; Upload</strong> file yang baru didownload.
+                </p>
+            </div>
+            <?php else: ?>
+            <!-- Menu Cepat Petugas Operasional -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Tugas Operasional</h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="openStatusWithFilter('Diterima')" class="p-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition">
+                        <i class="fa-solid fa-soap"></i>
+                        <span>Antrean Cuci</span>
+                    </button>
+                    <button type="button" onclick="openStatusWithFilter('all')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Semua Pesanan</span>
+                    </button>
+                </div>
+            </div>
+            <?php endif; ?>
+
+            <!-- Ringkasan 3 Pesanan Aktif Terbaru (Tidak menampilkan semua pesanan sekaligus) -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Pesanan Aktif Terbaru</h3>
+                    <button type="button" onclick="switchTab('tabProses3')" class="text-[11px] font-semibold text-blue-600 hover:text-blue-800">
+                        Lihat Semua &rarr;
+                    </button>
+                </div>
+                <div id="dashRecentList" class="space-y-2">
+                    <p class="text-xs text-slate-400 text-center py-3">Memuat ringkasan...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: CATAT PESANAN (KHUSUS PEMILIK) -->
+        <section id="tabProses1" class="space-y-4 hidden">
             <div class="flex items-center justify-between pb-2 border-b border-slate-200">
                 <div>
                     <h2 class="text-base font-bold text-slate-800 flex items-center">
-                        <i class="fa-solid fa-file-circle-plus text-blue-600 mr-2"></i> Proses 1.0: Catat Pesanan
+                        <i class="fa-solid fa-file-circle-plus text-blue-600 mr-2"></i> Catat Pesanan Baru
                     </h2>
-                    <p class="text-xs text-slate-500">Input data pesanan cucian pelanggan baru/lama</p>
+                    <p class="text-xs text-slate-500">Input data pesanan cucian pelanggan Raisya Laundry</p>
                 </div>
             </div>
 
             <form id="formCatatPesanan" onsubmit="event.preventDefault(); openKonfirmasiPesananModal();" class="space-y-4">
-                <!-- Data Pelanggan (D1) -->
+                <!-- Data Pelanggan -->
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                     <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
-                        <span><i class="fa-solid fa-address-card text-blue-500 mr-1.5"></i> Data Pelanggan (D1)</span>
+                        <span><i class="fa-solid fa-address-card text-blue-500 mr-1.5"></i> Data Pelanggan</span>
                         <span class="text-[10px] font-normal text-blue-600">Auto-fill Otomatis</span>
                     </h3>
 
@@ -297,15 +456,15 @@ $currentUser = getCurrentUser();
                     </div>
                 </div>
 
-                <!-- Data Pesanan & Hitung Harga Otomatis (D2) -->
+                <!-- Data Pesanan & Hitung Harga Otomatis -->
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                     <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                        <i class="fa-solid fa-scale-balanced text-indigo-500 mr-1.5"></i> Spesifikasi Pesanan (D2)
+                        <i class="fa-solid fa-scale-balanced text-indigo-500 mr-1.5"></i> Spesifikasi Pesanan
                     </h3>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Titip <span class="text-rose-500">*</span></label>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Masuk <span class="text-rose-500">*</span></label>
                             <input type="date" id="inputTanggalTitip" required value="<?= date('Y-m-d') ?>" 
                                    class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
                         </div>
@@ -318,26 +477,27 @@ $currentUser = getCurrentUser();
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Layanan <span class="text-rose-500">*</span></label>
-                        <select id="selectJenisLayanan" onchange="calculatePriceClient()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
-                            <option value="Cuci Komplit">Cuci Komplit (Rp 7.000 / kg)</option>
-                            <option value="Cuci Kering">Cuci Kering (Rp 5.000 / kg)</option>
-                            <option value="Setrika Saja">Setrika Saja (Rp 4.500 / kg)</option>
+                        <select id="selectJenisLayanan" onchange="syncLamaPengerjaan(); calculatePriceClient();" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                            <option value="Reguler (2 Hari)">Reguler (2 Hari) — Rp 6.000 / kg</option>
+                            <option value="Kilat (1 Hari)">Kilat (1 Hari) — Rp 7.000 / kg</option>
+                            <option value="Ekspress (6 Jam)">Ekspress (6 Jam) — Rp 10.000 / kg</option>
+                            <option value="Setrika Lipat">Setrika Lipat — Rp 4.000 / kg</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Lama Pengerjaan <span class="text-rose-500">*</span></label>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Estimasi Lama Pengerjaan</label>
                         <select id="selectLamaPengerjaan" onchange="calculatePriceClient()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
-                            <option value="Reguler (2 Hari)">Reguler (2 Hari) - Tarif Standar</option>
-                            <option value="Kilat (1 Hari)">Kilat (1 Hari) - Tambahan Rp 3.000 / kg</option>
-                            <option value="Express (6 Jam)">Express (6 Jam) - Tambahan Rp 6.000 / kg</option>
+                            <option value="2 Hari">2 Hari</option>
+                            <option value="1 Hari">1 Hari</option>
+                            <option value="6 Jam">6 Jam</option>
                         </select>
                     </div>
 
                     <!-- Kartu Total Harga Otomatis -->
                     <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-3 flex items-center justify-between">
                         <div>
-                            <span class="text-[11px] text-blue-700 font-semibold block">Total Harga Otomatis:</span>
+                            <span class="text-[11px] text-blue-700 font-semibold block">Total Pembayaran:</span>
                             <span class="text-xs text-slate-500" id="priceFormulaPreview">0 kg × tarif</span>
                         </div>
                         <div class="text-right">
@@ -346,11 +506,30 @@ $currentUser = getCurrentUser();
                     </div>
                 </div>
 
-                <!-- Rincian Item Cucian Opsional (D3) -->
+                <!-- Foto Bukti Cucian (Opsional) -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                            <i class="fa-solid fa-camera text-blue-500 mr-1.5"></i> Foto Bukti Pesanan (Opsional)
+                        </h3>
+                        <span class="text-[10px] text-slate-400">Tidak wajib</span>
+                    </div>
+                    <input type="file" id="inputFotoPesanan" accept="image/*" capture="environment" onchange="previewFotoPesanan(this)"
+                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    <div id="previewFotoPesananWrap" class="hidden relative w-full">
+                        <img id="previewFotoPesananImg" src="" alt="Preview Foto Pesanan" class="w-full max-h-40 object-cover rounded-xl border border-slate-200">
+                        <button type="button" onclick="clearFotoPesanan()" class="absolute top-2 right-2 bg-rose-600 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center shadow">
+                            <i class="fa-solid fa-times"></i>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 italic">Ambil atau unggah foto cucian sebagai bukti jika diperlukan.</p>
+                </div>
+
+                <!-- Rincian Item Cucian Opsional -->
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                     <div class="flex items-center justify-between">
                         <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                            <i class="fa-solid fa-tags text-amber-500 mr-1.5"></i> Rincian Item Cucian (D3 - Opsional)
+                            <i class="fa-solid fa-tags text-amber-500 mr-1.5"></i> Rincian Item Cucian (Opsional)
                         </h3>
                         <button type="button" onclick="tambahBarisItem()" class="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center space-x-1 active:scale-95">
                             <i class="fa-solid fa-plus-circle"></i>
@@ -363,11 +542,11 @@ $currentUser = getCurrentUser();
                     <p class="text-[11px] text-slate-400 italic">Tambahkan detail pakaian berharga/khusus seperti warna, merek, atau kondisi.</p>
                 </div>
 
-                <!-- Layanan Antar-Jemput Opsional (D5) -->
+                <!-- Layanan Antar-Jemput Opsional -->
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
                     <label class="flex items-center space-x-2.5 cursor-pointer">
                         <input type="checkbox" id="checkAntarJemput" onchange="toggleAntarJemput(this.checked)" class="w-4 h-4 text-blue-600 rounded">
-                        <span class="text-xs font-bold text-slate-700">Gunakan Layanan Antar-Jemput (D5)</span>
+                        <span class="text-xs font-bold text-slate-700">Gunakan Layanan Antar-Jemput</span>
                     </label>
 
                     <div id="panelAntarJemput" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
@@ -395,13 +574,13 @@ $currentUser = getCurrentUser();
             </form>
         </section>
 
-        <!-- TAB 2: PROSES 2.0 CARI PESANAN (KHUSUS PEMILIK) -->
+        <!-- TAB 2: CARI PESANAN (KHUSUS PEMILIK) -->
         <section id="tabProses2" class="space-y-4 hidden">
             <div class="pb-2 border-b border-slate-200">
                 <h2 class="text-base font-bold text-slate-800 flex items-center">
-                    <i class="fa-solid fa-magnifying-glass text-blue-600 mr-2"></i> Proses 2.0: Cari Pesanan
+                    <i class="fa-solid fa-magnifying-glass text-blue-600 mr-2"></i> Cari Pesanan
                 </h2>
-                <p class="text-xs text-slate-500">Cari berdasarkan nama pelanggan, tanggal titip, ciri barang, atau nomor pesanan</p>
+                <p class="text-xs text-slate-500">Cari berdasarkan nama pelanggan, tanggal masuk, ciri barang, atau nomor pesanan</p>
             </div>
 
             <!-- Search Bar -->
@@ -432,14 +611,14 @@ $currentUser = getCurrentUser();
             </div>
         </section>
 
-        <!-- TAB 3: PROSES 3.0 KELOLA STATUS & ANTAR-JEMPUT (PEMILIK & PETUGAS) -->
-        <section id="tabProses3" class="space-y-4 <?= ($currentUser['peran'] === 'Petugas Operasional') ? '' : 'hidden' ?>">
+        <!-- TAB 3: KELOLA STATUS & ANTAR-JEMPUT (PEMILIK & PETUGAS) -->
+        <section id="tabProses3" class="space-y-4 hidden">
             <div class="pb-2 border-b border-slate-200 flex items-center justify-between">
                 <div>
                     <h2 class="text-base font-bold text-slate-800 flex items-center">
-                        <i class="fa-solid fa-arrows-rotate text-blue-600 mr-2"></i> Proses 3.0: Kelola Status
+                        <i class="fa-solid fa-arrows-rotate text-blue-600 mr-2"></i> Kelola Status Cucian
                     </h2>
-                    <p class="text-xs text-slate-500">Pembaruan status pengerjaan (D2) & antar-jemput (D5)</p>
+                    <p class="text-xs text-slate-500">Pembaruan status pengerjaan & layanan antar-jemput</p>
                 </div>
                 <button onclick="loadStatusOrders()" class="text-xs text-blue-600 hover:text-blue-800 font-semibold p-1.5 rounded-lg bg-blue-50 active:scale-95">
                     <i class="fa-solid fa-rotate-right"></i>
@@ -462,13 +641,13 @@ $currentUser = getCurrentUser();
             </div>
         </section>
 
-        <!-- TAB 4: PROSES 5.0 KELOLA CUCIAN TANPA PEMILIK (KHUSUS PEMILIK) -->
+        <!-- TAB 4: KELOLA CUCIAN TANPA PEMILIK (KHUSUS PEMILIK) -->
         <section id="tabProses5" class="space-y-4 hidden">
             <div class="pb-2 border-b border-slate-200">
                 <h2 class="text-base font-bold text-slate-800 flex items-center">
-                    <i class="fa-solid fa-basket-shopping text-blue-600 mr-2"></i> Proses 5.0: Cucian Tanpa Pemilik
+                    <i class="fa-solid fa-basket-shopping text-blue-600 mr-2"></i> Cucian Tanpa Pemilik
                 </h2>
-                <p class="text-xs text-slate-500">Pencatatan barang tertinggal & pengelolaan status D4</p>
+                <p class="text-xs text-slate-500">Pencatatan barang tertinggal di laundry</p>
             </div>
 
             <!-- Form Tambah Cucian Tanpa Pemilik -->
@@ -491,14 +670,14 @@ $currentUser = getCurrentUser();
 
                 <button type="submit" id="btnSubmitCucianHilang" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-3 rounded-xl text-xs flex items-center justify-center space-x-1.5 transition active:scale-[0.98]">
                     <i class="fa-solid fa-floppy-disk"></i>
-                    <span>Simpan ke Data Store D4</span>
+                    <span>Simpan Barang Tertinggal</span>
                 </button>
             </form>
 
             <!-- List Data Cucian Tanpa Pemilik -->
             <div class="space-y-2.5">
                 <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
-                    <span>Daftar Cucian Tanpa Pemilik (D4)</span>
+                    <span>Daftar Cucian Tanpa Pemilik</span>
                     <button onclick="loadCucianHilangList()" class="text-blue-600 hover:text-blue-800 text-[11px] font-semibold active:scale-95">
                         <i class="fa-solid fa-rotate-right"></i> Refresh
                     </button>
@@ -516,27 +695,35 @@ $currentUser = getCurrentUser();
     <nav class="absolute bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 flex-shrink-0">
         <div class="flex items-center justify-around py-1.5">
             <?php if ($currentUser['peran'] === 'Pemilik'): ?>
-                <button onclick="switchTab('tabProses1')" id="navProses1" class="nav-item active flex flex-col items-center text-blue-600 py-1 px-2.5 transition active:scale-90">
+                <button onclick="switchTab('tabDashboard')" id="navDashboard" class="nav-item active flex flex-col items-center text-blue-600 py-1 px-2 transition active:scale-90">
+                    <i class="fa-solid fa-house text-base mb-0.5"></i>
+                    <span class="text-[10px] font-semibold">Dashboard</span>
+                </button>
+                <button onclick="switchTab('tabProses1')" id="navProses1" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2 transition active:scale-90">
                     <i class="fa-solid fa-file-circle-plus text-base mb-0.5"></i>
-                    <span class="text-[10px] font-semibold">Catat (1.0)</span>
+                    <span class="text-[10px] font-medium">Catat</span>
                 </button>
-                <button onclick="switchTab('tabProses2')" id="navProses2" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2.5 transition active:scale-90">
+                <button onclick="switchTab('tabProses2')" id="navProses2" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2 transition active:scale-90">
                     <i class="fa-solid fa-magnifying-glass text-base mb-0.5"></i>
-                    <span class="text-[10px] font-medium">Cari (2.0)</span>
+                    <span class="text-[10px] font-medium">Cari</span>
                 </button>
-                <button onclick="switchTab('tabProses3')" id="navProses3" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2.5 transition active:scale-90">
+                <button onclick="switchTab('tabProses3')" id="navProses3" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2 transition active:scale-90">
                     <i class="fa-solid fa-arrows-rotate text-base mb-0.5"></i>
-                    <span class="text-[10px] font-medium">Status (3.0)</span>
+                    <span class="text-[10px] font-medium">Status</span>
                 </button>
-                <button onclick="switchTab('tabProses5')" id="navProses5" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2.5 transition active:scale-90">
+                <button onclick="switchTab('tabProses5')" id="navProses5" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2 transition active:scale-90">
                     <i class="fa-solid fa-basket-shopping text-base mb-0.5"></i>
-                    <span class="text-[10px] font-medium">Cucian (5.0)</span>
+                    <span class="text-[10px] font-medium">Tertinggal</span>
                 </button>
             <?php else: ?>
-                <!-- Petugas Operasional: Hanya Akses Proses 3.0 -->
-                <button onclick="switchTab('tabProses3')" id="navProses3" class="nav-item active flex flex-col items-center text-blue-600 py-1.5 px-6 transition active:scale-95">
-                    <i class="fa-solid fa-arrows-rotate text-lg mb-1"></i>
-                    <span class="text-xs font-bold">Kelola Status & Antar-Jemput (Proses 3.0)</span>
+                <!-- Petugas Operasional: Dashboard & Kelola Status -->
+                <button onclick="switchTab('tabDashboard')" id="navDashboard" class="nav-item active flex flex-col items-center text-blue-600 py-1 px-6 transition active:scale-95">
+                    <i class="fa-solid fa-house text-base mb-0.5"></i>
+                    <span class="text-[11px] font-semibold">Dashboard</span>
+                </button>
+                <button onclick="switchTab('tabProses3')" id="navProses3" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-6 transition active:scale-95">
+                    <i class="fa-solid fa-arrows-rotate text-base mb-0.5"></i>
+                    <span class="text-[11px] font-medium">Kelola Status</span>
                 </button>
             <?php endif; ?>
         </div>
@@ -629,16 +816,17 @@ $currentUser = getCurrentUser();
 </div>
 
 <!-- ================================================================== -->
-<!-- MODAL NOTA DIGITAL & QR CODE (Proses 1.0)                          -->
+<!-- MODAL NOTA DIGITAL & QR CODE                                       -->
 <!-- ================================================================== -->
 <div id="modalNotaDigital" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden backdrop-blur-xs">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4 border border-slate-100 hide-scrollbar">
         <!-- Printable Nota Area -->
         <div id="printableNota" class="space-y-3.5 border-b border-dashed border-slate-300 pb-4">
             <div class="text-center">
-                <h2 class="text-base font-extrabold text-slate-800 tracking-tight">LAUNDRYCARE</h2>
-                <p class="text-[10px] text-slate-500 leading-tight">Jasa Pencucian & Perawatan Pakaian Berkualitas</p>
-                <p class="text-[9px] text-slate-400">Jl. Margonda Raya No. 45, Depok • Telp. 0812-3456-7890</p>
+                <h2 class="text-base font-extrabold text-slate-800 tracking-tight">RAISYA LAUNDRY</h2>
+                <p class="text-[10px] text-slate-500 leading-tight">Menerima Jasa Laundry Kiloan / Satuan • Bersih, Wangi & Rapih</p>
+                <p class="text-[9px] text-slate-400">Jl. Regalia RT. 06/04 No. 14 Kel. Susukan Kec. Ciracas Jakarta Timur</p>
+                <p class="text-[9px] text-slate-400">HP / WA: 0857-7056-1561</p>
             </div>
 
             <div class="border-t border-b border-dashed border-slate-300 py-2 text-[11px] space-y-1">
@@ -647,8 +835,12 @@ $currentUser = getCurrentUser();
                     <span class="font-mono font-bold text-slate-800" id="notaNoPesanan">-</span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500">Tanggal Titip:</span>
+                    <span class="text-slate-500">Tanggal Masuk:</span>
                     <span class="font-medium text-slate-700" id="notaTanggal">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Estimasi Selesai:</span>
+                    <span class="font-semibold text-blue-700" id="notaEstimasiSelesai">-</span>
                 </div>
                 <div class="flex justify-between">
                     <span class="text-slate-500">Pelanggan:</span>
@@ -663,22 +855,22 @@ $currentUser = getCurrentUser();
             <!-- Detail Layanan & Total -->
             <div class="text-xs space-y-1">
                 <div class="flex justify-between">
-                    <span id="notaLayananText">Cuci Komplit</span>
+                    <span id="notaLayananText">Reguler (2 Hari)</span>
                     <span class="font-bold" id="notaBeratText">0 kg</span>
                 </div>
                 <div class="flex justify-between text-slate-500 text-[11px]">
-                    <span id="notaDurasiText">Reguler (2 Hari)</span>
+                    <span id="notaDurasiText">2 Hari</span>
                     <span class="text-blue-600 font-semibold" id="notaStatusAwal">Status: Diterima</span>
                 </div>
                 <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-sm font-bold">
-                    <span>TOTAL HARGA:</span>
+                    <span>TOTAL PEMBAYARAN:</span>
                     <span class="text-base text-blue-700 font-extrabold" id="notaTotalHarga">Rp 0</span>
                 </div>
             </div>
 
             <!-- QR Code Section untuk Cek Status Publik -->
             <div class="text-center pt-2">
-                <p class="text-[10px] font-semibold text-slate-600 mb-1.5">Scan QR untuk Cek Status Real-time (Proses 4.0):</p>
+                <p class="text-[10px] font-semibold text-slate-600 mb-1.5">Scan QR untuk Lihat Nota Digital & Status Cucian:</p>
                 <div id="notaQrCodeContainer" class="flex justify-center p-2 bg-white rounded-xl border border-slate-200 inline-block mx-auto"></div>
                 <p class="text-[9px] text-slate-400 mt-1 font-mono break-all" id="notaLinkUrl">-</p>
             </div>
@@ -719,41 +911,48 @@ $currentUser = getCurrentUser();
         </div>
 
         <div class="text-xs space-y-3">
-            <!-- Info D1 Pelanggan -->
+            <!-- Info Pelanggan -->
             <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
-                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Data Pelanggan (D1)</h4>
+                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Data Pelanggan</h4>
                 <p><strong>No. HP:</strong> <span id="detNoHp">-</span></p>
                 <p><strong>Alamat:</strong> <span id="detAlamat">-</span></p>
             </div>
 
-            <!-- Info D2 Pesanan -->
+            <!-- Info Pesanan -->
             <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
-                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Data Pesanan (D2)</h4>
-                <p><strong>Tanggal Titip:</strong> <span id="detTanggalTitip">-</span></p>
+                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Informasi Pesanan</h4>
+                <p><strong>Tanggal Masuk:</strong> <span id="detTanggalTitip">-</span></p>
+                <p><strong>Estimasi Selesai:</strong> <span class="font-semibold text-blue-700" id="detEstimasiSelesai">-</span></p>
                 <p><strong>Layanan:</strong> <span id="detJenisLayanan">-</span> (<span id="detBerat">-</span> kg)</p>
                 <p><strong>Lama Pengerjaan:</strong> <span id="detLamaPengerjaan">-</span></p>
-                <p><strong>Total Harga:</strong> <span class="font-bold text-blue-700" id="detTotalHarga">-</span></p>
-                <p><strong>Status Pengerjaan:</strong> <span class="font-bold text-emerald-600" id="detStatusPengerjaan">-</span></p>
+                <p><strong>Total Pembayaran:</strong> <span class="font-bold text-blue-700" id="detTotalHarga">-</span></p>
+                <p><strong>Status Cucian:</strong> <span class="font-bold text-emerald-600" id="detStatusPengerjaan">-</span></p>
                 <p><strong>Waktu Pembaruan:</strong> <span id="detWaktuPembaruan">-</span></p>
             </div>
 
-            <!-- Info D3 Rincian Item -->
+            <!-- Foto Bukti Pesanan (Jika Ada) -->
+            <div id="detSectionFoto" class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5 hidden">
+                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Foto Bukti Pesanan</h4>
+                <img id="detFotoImg" src="" alt="Foto Bukti Pesanan" class="w-full max-h-48 object-cover rounded-xl border border-slate-200">
+            </div>
+
+            <!-- Info Rincian Item -->
             <div id="detSectionD3" class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5 hidden">
-                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Rincian Item Cucian (D3)</h4>
+                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Rincian Item Cucian</h4>
                 <ul id="detListD3" class="space-y-1 divide-y divide-slate-200 text-[11px]"></ul>
             </div>
 
-            <!-- Info D5 Antar-Jemput -->
+            <!-- Info Antar-Jemput -->
             <div id="detSectionD5" class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 space-y-1 hidden">
-                <h4 class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Layanan Antar-Jemput (D5)</h4>
+                <h4 class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Layanan Antar-Jemput</h4>
                 <p><strong>Layanan:</strong> <span id="detAJJenis">-</span></p>
                 <p><strong>Alamat:</strong> <span id="detAJAlamat">-</span></p>
                 <p><strong>Status Antar-Jemput:</strong> <span class="font-bold text-emerald-700" id="detAJStatus">-</span></p>
             </div>
 
-            <!-- Info D7 Riwayat Status -->
+            <!-- Info Riwayat Status -->
             <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5">
-                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Riwayat Status (D7)</h4>
+                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Riwayat Status</h4>
                 <div id="detListD7" class="space-y-2 text-[11px] max-h-40 overflow-y-auto hide-scrollbar"></div>
             </div>
         </div>
@@ -812,6 +1011,7 @@ $currentUser = getCurrentUser();
 <script>
     // Data State Global
     const CURRENT_USER = <?= json_encode($currentUser) ?>;
+    const APP_BASE_PATH = <?= json_encode($appBasePath) ?>;
     let allOrdersCache = [];
     let currentFilterTab = 'all';
     let searchTimeout = null;
@@ -914,14 +1114,58 @@ $currentUser = getCurrentUser();
     // Inisialisasi Aplikasi Saat Dimuat
     window.addEventListener('DOMContentLoaded', () => {
         if (CURRENT_USER) {
-            if (CURRENT_USER.peran === 'Pemilik') {
-                loadStatusOrders();
-            } else if (CURRENT_USER.peran === 'Petugas Operasional') {
-                switchTab('tabProses3');
-                loadStatusOrders();
-            }
+            switchTab('tabDashboard');
         }
     });
+
+    // ----------------------------------------------------------------
+    // DASHBOARD RINGKASAN (PEMILIK & PETUGAS OPERASIONAL)
+    // ----------------------------------------------------------------
+    async function loadDashboard() {
+        try {
+            const res = await fetch('api/dashboard.php');
+            const json = await res.json();
+            if (!json.success || !json.data) return;
+
+            const d = json.data;
+            document.getElementById('dashHariIni').innerText = d.pesanan_hari_ini;
+            document.getElementById('dashPerluDicuci').innerText = d.perlu_dicuci;
+            document.getElementById('dashDiproses').innerText = d.sedang_diproses;
+            document.getElementById('dashSiapDiambil').innerText = d.siap_diambil;
+
+            const omzetHariEl = document.getElementById('dashOmzetHari');
+            const omzetBulanEl = document.getElementById('dashOmzetBulan');
+            if (omzetHariEl) omzetHariEl.innerText = 'Rp ' + Number(d.pendapatan_hari_ini || 0).toLocaleString('id-ID');
+            if (omzetBulanEl) omzetBulanEl.innerText = 'Rp ' + Number(d.pendapatan_bulan_ini || 0).toLocaleString('id-ID');
+
+            const recentEl = document.getElementById('dashRecentList');
+            if (recentEl) {
+                if (!d.pesanan_aktif_terbaru || d.pesanan_aktif_terbaru.length === 0) {
+                    recentEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">Belum ada pesanan aktif saat ini.</p>';
+                } else {
+                    recentEl.innerHTML = d.pesanan_aktif_terbaru.map(o => `
+                        <div onclick="openDetailModal(${o.id})" class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center justify-between transition">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">${escapeHtml(o.nama_pelanggan)}</p>
+                                <p class="text-[10px] text-slate-500 font-mono">${escapeHtml(o.no_pesanan)} • ${escapeHtml(o.jenis_layanan)} (${o.berat} kg)</p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                                ${escapeHtml(o.status_pengerjaan)}
+                            </span>
+                        </div>
+                    `).join('');
+                }
+            }
+        } catch (e) {
+            console.error('Gagal memuat dashboard:', e);
+        }
+    }
+
+    function openStatusWithFilter(status) {
+        currentFilterTab = status;
+        switchTab('tabProses3');
+        setTimeout(() => filterStatusTab(status), 150);
+    }
 
     // ----------------------------------------------------------------
     // NAVIGASI TAB SESUAI HAK AKSES AKTOR
@@ -929,14 +1173,14 @@ $currentUser = getCurrentUser();
     function switchTab(tabId) {
         if (!CURRENT_USER) return;
 
-        // Validasi Hak Akses Frontend: Petugas Operasional hanya boleh ke Proses 3.0
-        if (CURRENT_USER.peran === 'Petugas Operasional' && tabId !== 'tabProses3') {
-            showToast('Petugas Operasional hanya berhak mengakses Proses 3.0.', 'error', 'Akses Ditolak');
+        // Validasi Hak Akses Frontend: Petugas Operasional hanya boleh ke Dashboard & Kelola Status
+        if (CURRENT_USER.peran === 'Petugas Operasional' && tabId !== 'tabDashboard' && tabId !== 'tabProses3') {
+            showToast('Petugas Operasional hanya berhak mengakses Dashboard & Kelola Status.', 'error', 'Akses Ditolak');
             return;
         }
 
         // Sembunyikan semua tab
-        ['tabProses1', 'tabProses2', 'tabProses3', 'tabProses5'].forEach(id => {
+        ['tabDashboard', 'tabProses1', 'tabProses2', 'tabProses3', 'tabProses5'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.classList.add('hidden');
         });
@@ -959,7 +1203,9 @@ $currentUser = getCurrentUser();
         }
 
         // Muat data spesifik tab jika perlu
-        if (tabId === 'tabProses2') {
+        if (tabId === 'tabDashboard') {
+            loadDashboard();
+        } else if (tabId === 'tabProses2') {
             searchPesanan('');
         } else if (tabId === 'tabProses3') {
             loadStatusOrders();
@@ -1048,7 +1294,7 @@ $currentUser = getCurrentUser();
                 document.getElementById('inputNamaPelanggan').value = customer.nama;
                 document.getElementById('inputAlamatPelanggan').value = customer.alamat;
                 notice.classList.remove('hidden');
-                showToast(`Pelanggan lama "${customer.nama}" terdeteksi dari D1.`, 'info', 'Auto-fill Aktif');
+                showToast(`Pelanggan lama "${customer.nama}" ditemukan.`, 'info', 'Auto-fill Aktif');
             } else {
                 notice.classList.add('hidden');
             }
@@ -1057,21 +1303,52 @@ $currentUser = getCurrentUser();
         }
     }
 
-    // Kalkulasi Total Harga Otomatis Berdasarkan Berat, Layanan, dan Durasi
+    // Sinkronkan Estimasi Lama Pengerjaan dengan Jenis Layanan Raisya Laundry
+    function syncLamaPengerjaan() {
+        const jenis = document.getElementById('selectJenisLayanan').value;
+        const durasiEl = document.getElementById('selectLamaPengerjaan');
+        if (jenis.includes('Ekspress')) {
+            durasiEl.value = '6 Jam';
+        } else if (jenis.includes('Kilat') || jenis.includes('Setrika Lipat')) {
+            durasiEl.value = '1 Hari';
+        } else {
+            durasiEl.value = '2 Hari';
+        }
+    }
+
+    // Preview & Hapus Foto Bukti Pesanan (Opsional)
+    function previewFotoPesanan(input) {
+        const wrap = document.getElementById('previewFotoPesananWrap');
+        const img = document.getElementById('previewFotoPesananImg');
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                img.src = e.target.result;
+                wrap.classList.remove('hidden');
+            };
+            reader.readAsDataURL(input.files[0]);
+        } else {
+            wrap.classList.add('hidden');
+        }
+    }
+
+    function clearFotoPesanan() {
+        const input = document.getElementById('inputFotoPesanan');
+        if (input) input.value = '';
+        document.getElementById('previewFotoPesananWrap').classList.add('hidden');
+        document.getElementById('previewFotoPesananImg').src = '';
+    }
+
+    // Kalkulasi Total Harga Otomatis Berdasarkan Layanan & Berat (Raisya Laundry)
     function calculatePriceClient() {
         const berat = parseFloat(document.getElementById('inputBerat').value) || 0;
         const jenis = document.getElementById('selectJenisLayanan').value;
-        const durasi = document.getElementById('selectLamaPengerjaan').value;
 
-        let basePrice = 7000;
-        if (jenis === 'Cuci Kering') basePrice = 5000;
-        if (jenis === 'Setrika Saja') basePrice = 4500;
+        let ratePerKg = 6000; // Reguler (2 Hari)
+        if (jenis.includes('Kilat')) ratePerKg = 7000;
+        else if (jenis.includes('Ekspress')) ratePerKg = 10000;
+        else if (jenis.includes('Setrika Lipat')) ratePerKg = 4000;
 
-        let extraPerKg = 0;
-        if (durasi.includes('Kilat')) extraPerKg = 3000;
-        if (durasi.includes('Express')) extraPerKg = 6000;
-
-        const ratePerKg = basePrice + extraPerKg;
         const total = Math.round(berat * ratePerKg);
 
         document.getElementById('totalHargaText').innerText = 'Rp ' + total.toLocaleString('id-ID');
@@ -1168,23 +1445,28 @@ $currentUser = getCurrentUser();
             alamat: document.getElementById('inputAJAlamat').value.trim()
         } : null;
 
-        const payload = {
-            nama: document.getElementById('inputNamaPelanggan').value.trim(),
-            no_hp: document.getElementById('inputNoHp').value.trim(),
-            alamat: document.getElementById('inputAlamatPelanggan').value.trim(),
-            tanggal_titip: document.getElementById('inputTanggalTitip').value,
-            berat: parseFloat(document.getElementById('inputBerat').value) || 0,
-            jenis_layanan: document.getElementById('selectJenisLayanan').value,
-            lama_pengerjaan: document.getElementById('selectLamaPengerjaan').value,
-            rincian_item: items,
-            antar_jemput: antarJemput
-        };
+        const formData = new FormData();
+        formData.append('nama', document.getElementById('inputNamaPelanggan').value.trim());
+        formData.append('no_hp', document.getElementById('inputNoHp').value.trim());
+        formData.append('alamat', document.getElementById('inputAlamatPelanggan').value.trim());
+        formData.append('tanggal_titip', document.getElementById('inputTanggalTitip').value);
+        formData.append('berat', parseFloat(document.getElementById('inputBerat').value) || 0);
+        formData.append('jenis_layanan', document.getElementById('selectJenisLayanan').value);
+        formData.append('lama_pengerjaan', document.getElementById('selectLamaPengerjaan').value);
+        formData.append('rincian_item', JSON.stringify(items));
+        if (antarJemput) {
+            formData.append('antar_jemput', JSON.stringify(antarJemput));
+        }
+
+        const fotoInput = document.getElementById('inputFotoPesanan');
+        if (fotoInput && fotoInput.files.length > 0) {
+            formData.append('foto', fotoInput.files[0]);
+        }
 
         try {
             const res = await fetch('api/pesanan.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                body: formData
             });
             const result = await res.json();
 
@@ -1194,6 +1476,7 @@ $currentUser = getCurrentUser();
                 showToast('Pesanan berhasil dicatat dan status awal "Diterima"!', 'success', 'Tersimpan');
                 // Reset form
                 document.getElementById('formCatatPesanan').reset();
+                clearFotoPesanan();
                 document.getElementById('containerRincianItem').innerHTML = '';
                 document.getElementById('pelangganLamaNotice').classList.add('hidden');
                 document.getElementById('panelAntarJemput').classList.add('hidden');
@@ -1213,6 +1496,7 @@ $currentUser = getCurrentUser();
     function showNotaDigitalModal(data) {
         document.getElementById('notaNoPesanan').innerText = data.no_pesanan;
         document.getElementById('notaTanggal').innerText = data.tanggal_titip;
+        document.getElementById('notaEstimasiSelesai').innerText = data.estimasi_selesai || data.lama_pengerjaan;
         document.getElementById('notaPelanggan').innerText = data.nama_pelanggan;
         document.getElementById('notaHp').innerText = data.no_hp;
         document.getElementById('notaLayananText').innerText = data.jenis_layanan;
@@ -1220,9 +1504,9 @@ $currentUser = getCurrentUser();
         document.getElementById('notaDurasiText').innerText = data.lama_pengerjaan;
         document.getElementById('notaTotalHarga').innerText = 'Rp ' + Number(data.total_harga).toLocaleString('id-ID');
 
-        // Buat Link Publik untuk Cek Status (Proses 4.0)
-        const baseUrl = window.location.href.split('index.php')[0];
-        const checkUrl = `${baseUrl}cek_status.php?no_pesanan=${encodeURIComponent(data.no_pesanan)}&no_hp=${encodeURIComponent(data.no_hp)}`;
+        // Buat Link Publik untuk Cek Status & Nota Digital (Anti 404 Page Not Found)
+        const basePrefix = APP_BASE_PATH && APP_BASE_PATH !== '/' ? APP_BASE_PATH : '';
+        const checkUrl = `${window.location.origin}${basePrefix}/cek_status.php?no_pesanan=${encodeURIComponent(data.no_pesanan)}&no_hp=${encodeURIComponent(data.no_hp)}`;
 
         document.getElementById('notaLinkUrl').innerText = checkUrl;
         document.getElementById('notaBtnBukaCek').href = checkUrl;
@@ -1407,8 +1691,8 @@ $currentUser = getCurrentUser();
         const boxAJ = document.getElementById('boxPilihanAntarJemput');
 
         if (tipe === 'pengerjaan') {
-            document.getElementById('ubahStatusModalTitle').innerText = 'Ubah Status Pengerjaan (D2)';
-            document.getElementById('ubahStatusModalSubtitle').innerText = 'Pilih tahapan pengerjaan baru untuk dicatat ke D7';
+            document.getElementById('ubahStatusModalTitle').innerText = 'Ubah Status Pengerjaan';
+            document.getElementById('ubahStatusModalSubtitle').innerText = 'Pilih tahapan pengerjaan baru untuk pesanan ini';
             boxPengerjaan.classList.remove('hidden');
             boxAJ.classList.add('hidden');
 
@@ -1420,8 +1704,8 @@ $currentUser = getCurrentUser();
                 </label>
             `).join('');
         } else {
-            document.getElementById('ubahStatusModalTitle').innerText = 'Ubah Status Antar-Jemput (D5)';
-            document.getElementById('ubahStatusModalSubtitle').innerText = 'Pilih tahapan layanan antar-jemput untuk dicatat ke D7';
+            document.getElementById('ubahStatusModalTitle').innerText = 'Ubah Status Antar-Jemput';
+            document.getElementById('ubahStatusModalSubtitle').innerText = 'Pilih tahapan layanan antar-jemput';
             boxPengerjaan.classList.add('hidden');
             boxAJ.classList.remove('hidden');
 
@@ -1508,12 +1792,24 @@ $currentUser = getCurrentUser();
                 document.getElementById('detNoHp').innerText = o.no_hp;
                 document.getElementById('detAlamat').innerText = o.alamat_pelanggan;
                 document.getElementById('detTanggalTitip').innerText = o.tanggal_titip;
+                document.getElementById('detEstimasiSelesai').innerText = o.estimasi_selesai || o.lama_pengerjaan;
                 document.getElementById('detJenisLayanan').innerText = o.jenis_layanan;
                 document.getElementById('detBerat').innerText = o.berat;
                 document.getElementById('detLamaPengerjaan').innerText = o.lama_pengerjaan;
                 document.getElementById('detTotalHarga').innerText = 'Rp ' + Number(o.total_harga).toLocaleString('id-ID');
                 document.getElementById('detStatusPengerjaan').innerText = o.status_pengerjaan;
                 document.getElementById('detWaktuPembaruan').innerText = o.waktu_pembaruan;
+
+                // Foto Bukti Pesanan (Opsional)
+                const secFoto = document.getElementById('detSectionFoto');
+                const fotoImg = document.getElementById('detFotoImg');
+                if (o.foto) {
+                    secFoto.classList.remove('hidden');
+                    fotoImg.src = 'uploads/' + encodeURIComponent(o.foto);
+                } else {
+                    secFoto.classList.add('hidden');
+                    fotoImg.src = '';
+                }
 
                 // Rincian Item (D3)
                 const secD3 = document.getElementById('detSectionD3');
@@ -1655,7 +1951,7 @@ $currentUser = getCurrentUser();
             if (json.success) {
                 document.getElementById('formCucianHilang').reset();
                 loadCucianHilangList();
-                showToast('Cucian tanpa pemilik berhasil disimpan ke Data Store D4.', 'success');
+                showToast('Cucian tanpa pemilik berhasil disimpan.', 'success');
             } else {
                 showToast('Gagal: ' + (json.message || 'Error'), 'error');
             }
@@ -1663,7 +1959,7 @@ $currentUser = getCurrentUser();
             showToast('Kesalahan server saat menyimpan cucian tanpa pemilik.', 'error');
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> <span>Simpan ke Data Store D4</span>';
+            btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> <span>Simpan Barang Tertinggal</span>';
         }
     }
 

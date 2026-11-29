@@ -19,9 +19,8 @@ if (empty($noPesanan) || empty($noHp)) {
 // Format nomor HP agar perbandingan fleksibel (menghilangkan spasi dan tanda minus)
 $cleanHp = preg_replace('/[^0-9]/', '', $noHp);
 
-// Verifikasi kecocokan data ke D1 Pelanggan dan D2 Pesanan (Proses 4.2)
-$sql = "SELECT p.id, p.no_pesanan, p.tanggal_titip, p.berat, p.jenis_layanan,
-               p.lama_pengerjaan, p.total_harga, p.status_pengerjaan, p.waktu_pembaruan,
+// Verifikasi kecocokan data ke Pelanggan dan Pesanan
+$sql = "SELECT p.*,
                c.nama AS nama_pelanggan, c.no_hp, c.alamat AS alamat_pelanggan
         FROM pesanan p
         JOIN pelanggan c ON p.pelanggan_id = c.id
@@ -56,10 +55,16 @@ $stmtD5 = $pdo->prepare("SELECT jenis_layanan, alamat, berat_cucian, status, wak
 $stmtD5->execute([$pesanan['id']]);
 $pesanan['antar_jemput'] = $stmtD5->fetch() ?: null;
 
-// Ambil D7: Riwayat Perubahan Status untuk Timeline
+// Ambil Riwayat Perubahan Status untuk Timeline
 $stmtD7 = $pdo->prepare("SELECT status, waktu_pembaruan FROM riwayat_status WHERE pesanan_id = ? ORDER BY id ASC");
 $stmtD7->execute([$pesanan['id']]);
 $pesanan['riwayat_status'] = $stmtD7->fetchAll();
+
+// Hitung estimasi selesai untuk Nota Digital
+$pesanan['estimasi_selesai'] = hitungEstimasiSelesai($pesanan['tanggal_titip'], $pesanan['jenis_layanan'], $pesanan['lama_pengerjaan']);
+if (!array_key_exists('foto', $pesanan)) {
+    $pesanan['foto'] = null;
+}
 
 // Kembalikan data lengkap untuk tampilan pelanggan
 sendJsonResponse([

@@ -6,24 +6,40 @@ $pdo = getDBConnection();
 $currentUser = requireLogin();
 $method = $_SERVER['REQUEST_METHOD'];
 
-// Helper kalkulasi harga standar
-function calculateTotalPrice($berat, $jenisLayanan, $lamaPengerjaan) {
-    $basePrice = 7000;
-    if ($jenisLayanan === 'Cuci Kering') {
-        $basePrice = 5000;
-    } elseif ($jenisLayanan === 'Setrika Saja') {
-        $basePrice = 4500;
+// Helper kalkulasi harga standar Raisya Laundry
+function calculateTotalPrice($berat, $jenisLayanan, $lamaPengerjaan = '') {
+    $combined = strtolower(trim($jenisLayanan . ' ' . $lamaPengerjaan));
+
+    if (strpos($combined, 'setrika lipat') !== false || strpos($combined, 'setrika saja') !== false) {
+        $pricePerKg = 4000;
+    } elseif (strpos($combined, 'ekspress') !== false || strpos($combined, 'express') !== false || strpos($combined, '6 jam') !== false) {
+        $pricePerKg = 10000;
+    } elseif (strpos($combined, 'kilat') !== false || strpos($combined, '1 hari') !== false) {
+        $pricePerKg = 7000;
+    } else {
+        // Reguler (2 Hari)
+        $pricePerKg = 6000;
     }
 
-    $extraPerKg = 0;
-    if (strpos($lamaPengerjaan, 'Kilat') !== false) {
-        $extraPerKg = 3000;
-    } elseif (strpos($lamaPengerjaan, 'Express') !== false) {
-        $extraPerKg = 6000;
-    }
-
-    return round($berat * ($basePrice + $extraPerKg));
+    return round($berat * $pricePerKg);
 }
+
+// Pastikan kolom foto ada pada tabel pesanan (migrasi otomatis untuk DB lama)
+function ensurePesananFotoColumn($pdo) {
+    static $checked = false;
+    if ($checked) return;
+    $checked = true;
+    try {
+        $stmt = $pdo->query("SHOW COLUMNS FROM pesanan LIKE 'foto'");
+        if (!$stmt->fetch()) {
+            $pdo->exec("ALTER TABLE pesanan ADD COLUMN `foto` VARCHAR(255) DEFAULT NULL AFTER `total_harga`");
+        }
+    } catch (Exception $e) {
+        // Abaikan jika gagal memeriksa
+    }
+}
+
+ensurePesananFotoColumn($pdo);
 
 // --------------------------------------------------------------------
 // PROSES 1.0: CATAT PESANAN (KHUSUS PEMILIK)
@@ -38,7 +54,8 @@ if ($method === 'POST') {
     }
 
     $rawInput = file_get_contents('php://input');
-    $input = json_decode($rawInput, true) ?? $_POST;
+    $jsonInput = json_decode($rawInput, true);
+    $input = is_array($jsonInput) ? $jsonInput : $_POST;
 
     // Validasi data wajib
     $namaPelanggan  = trim($input['nama'] ?? '');
@@ -46,10 +63,18 @@ if ($method === 'POST') {
     $alamat         = trim($input['alamat'] ?? '');
     $tanggalTitip   = trim($input['tanggal_titip'] ?? date('Y-m-d'));
     $berat          = floatval($input['berat'] ?? 0);
-    $jenisLayanan   = trim($input['jenis_layanan'] ?? 'Cuci Komplit');
-    $lamaPengerjaan = trim($input['lama_pengerjaan'] ?? 'Reguler (2 Hari)');
-    $rincianItem    = $input['rincian_item'] ?? []; // Array D3 opsional
-    $antarJemput    = $input['antar_jemput'] ?? null; // D5 opsional
+    $jenisLayanan   = trim($input['jenis_layanan'] ?? 'Reguler (2 Hari)');
+    $lamaPengerjaan = trim($input['lama_pengerjaan'] ?? '2 Hari');
+
+    $rincianItem = $input['rincian_item'] ?? [];
+    if (is_string($rincianItem)) {
+        $rincianItem = json_decode($rincianItem, true) ?: [];
+    }
+
+    $antarJemput = $input['antar_jemput'] ?? null;
+    if (is_string($antarJemput)) {
+        $antarJemput = json_decode($antarJemput, true) ?: null;
+    }
 
     if (empty($namaPelanggan) || empty($noHp) || empty($alamat)) {
         sendJsonResponse([
@@ -65,8 +90,37 @@ if ($method === 'POST') {
         ], 400);
     }
 
-    // Hitung total harga otomatis
+    // Upload Foto Bukti Pesanan (Opsional)
+    $fotoNama = null;
+    if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
+        $fileTmpPath   = $_FILES['foto']['tmp_name'];
+        $fileName      = $_FILES['foto']['name'];
+        $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+
+        $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+        if (!in_array($fileExtension, $allowedExtensions)) {
+            sendJsonResponse([
+                'success' => false,
+                'message' => 'Format file foto harus berupa JPG, PNG, atau WEBP.'
+            ], 400);
+        }
+
+        $newFileName = 'pesanan_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $fileExtension;
+        $destPath = UPLOAD_DIR . $newFileName;
+
+        if (move_uploaded_file($fileTmpPath, $destPath)) {
+            $fotoNama = $newFileName;
+        } else {
+            sendJsonResponse([
+                'success' => false,
+                'message' => 'Gagal mengunggah foto pesanan.'
+            ], 500);
+        }
+    }
+
+    // Hitung total harga otomatis & estimasi selesai
     $totalHarga = calculateTotalPrice($berat, $jenisLayanan, $lamaPengerjaan);
+    $estimasiSelesai = hitungEstimasiSelesai($tanggalTitip, $jenisLayanan, $lamaPengerjaan);
 
     try {
         $pdo->beginTransaction();
@@ -101,16 +155,16 @@ if ($method === 'POST') {
             $noPesanan = 'LND-' . date('Ymd') . '-' . substr(uniqid(), -4);
         }
 
-        // 3. Simpan ke D2 Pesanan dengan status awal otomatis "Diterima"
+        // 3. Simpan Pesanan dengan status awal otomatis "Diterima"
         $statusAwal = 'Diterima';
         $waktuPembaruan = date('Y-m-d H:i:s');
         $stmtPesanan = $pdo->prepare("INSERT INTO pesanan (
             no_pesanan, pelanggan_id, tanggal_titip, berat, jenis_layanan, 
-            lama_pengerjaan, total_harga, status_pengerjaan, waktu_pembaruan
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            lama_pengerjaan, total_harga, foto, status_pengerjaan, waktu_pembaruan
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         $stmtPesanan->execute([
             $noPesanan, $pelangganId, $tanggalTitip, $berat, $jenisLayanan,
-            $lamaPengerjaan, $totalHarga, $statusAwal, $waktuPembaruan
+            $lamaPengerjaan, $totalHarga, $fotoNama, $statusAwal, $waktuPembaruan
         ]);
         $pesananId = $pdo->lastInsertId();
 
@@ -158,6 +212,8 @@ if ($method === 'POST') {
                 'jenis_layanan'     => $jenisLayanan,
                 'lama_pengerjaan'   => $lamaPengerjaan,
                 'total_harga'       => $totalHarga,
+                'estimasi_selesai'  => $estimasiSelesai,
+                'foto'              => $fotoNama,
                 'status_pengerjaan' => $statusAwal,
                 'waktu_pembaruan'   => $waktuPembaruan
             ]
@@ -210,10 +266,12 @@ if ($method === 'GET') {
         $stmtD5->execute([$order['id']]);
         $order['antar_jemput'] = $stmtD5->fetch() ?: null;
 
-        // Ambil D7: Riwayat Status
+        // Ambil Riwayat Status
         $stmtD7 = $pdo->prepare("SELECT id, status, waktu_pembaruan, diubah_oleh FROM riwayat_status WHERE pesanan_id = ? ORDER BY id DESC");
         $stmtD7->execute([$order['id']]);
         $order['riwayat_status'] = $stmtD7->fetchAll();
+
+        $order['estimasi_selesai'] = hitungEstimasiSelesai($order['tanggal_titip'], $order['jenis_layanan'], $order['lama_pengerjaan']);
 
         sendJsonResponse([
             'success' => true,
@@ -229,7 +287,7 @@ if ($method === 'GET') {
         // Hanya Pemilik yang memiliki hak akses penuh ke Proses 2.0
         // Namun Petugas Operasional juga dapat melihat daftar pesanan untuk Proses 3.0
         $sql = "SELECT DISTINCT p.id, p.no_pesanan, p.tanggal_titip, p.berat, p.jenis_layanan,
-                               p.lama_pengerjaan, p.total_harga, p.status_pengerjaan, p.waktu_pembaruan,
+                               p.lama_pengerjaan, p.total_harga, p.foto, p.status_pengerjaan, p.waktu_pembaruan,
                                c.nama AS nama_pelanggan, c.no_hp, c.alamat AS alamat_pelanggan,
                                aj.status AS status_antar_jemput
                 FROM pesanan p
@@ -262,7 +320,7 @@ if ($method === 'GET') {
     } else {
         // Ambil semua daftar pesanan
         $sql = "SELECT p.id, p.no_pesanan, p.tanggal_titip, p.berat, p.jenis_layanan,
-                       p.lama_pengerjaan, p.total_harga, p.status_pengerjaan, p.waktu_pembaruan,
+                       p.lama_pengerjaan, p.total_harga, p.foto, p.status_pengerjaan, p.waktu_pembaruan,
                        c.nama AS nama_pelanggan, c.no_hp, c.alamat AS alamat_pelanggan,
                        aj.status AS status_antar_jemput
                 FROM pesanan p

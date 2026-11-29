@@ -93,3 +93,21 @@ function cleanInput($data) {
     }
     return htmlspecialchars(trim((string)$data), ENT_QUOTES, 'UTF-8');
 }
+
+// Helper Hitung Estimasi Selesai Pesanan
+function hitungEstimasiSelesai($tanggalTitip, $jenisLayanan = '', $lamaPengerjaan = '') {
+    $baseTime = strtotime($tanggalTitip ?: date('Y-m-d'));
+    if ($baseTime === false) {
+        $baseTime = time();
+    }
+    $combined = strtolower($jenisLayanan . ' ' . $lamaPengerjaan);
+
+    if (strpos($combined, 'ekspress') !== false || strpos($combined, 'express') !== false || strpos($combined, '6 jam') !== false) {
+        return date('Y-m-d', $baseTime) . ' (6 Jam)';
+    }
+    if (strpos($combined, 'kilat') !== false || strpos($combined, '1 hari') !== false || strpos($combined, 'setrika lipat') !== false) {
+        return date('Y-m-d', strtotime('+1 day', $baseTime));
+    }
+    // Default Reguler (2 Hari)
+    return date('Y-m-d', strtotime('+2 days', $baseTime));
+}
