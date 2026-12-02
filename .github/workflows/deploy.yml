@@ -1,0 +1,49 @@
+name: Deploy ke InfinityFree via FTP
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Upload ke InfinityFree
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Buat file .env dari GitHub Secrets
+        run: |
+          cat << 'EOF' > .env
+          LOCAL_DB_HOST=localhost
+          LOCAL_DB_NAME=db_laundry_apsi
+          LOCAL_DB_USER=root
+          LOCAL_DB_PASS=
+          LOCAL_DB_PORT=3306
+
+          PROD_DB_HOST=${{ secrets.PROD_DB_HOST }}
+          PROD_DB_NAME=${{ secrets.PROD_DB_NAME }}
+          PROD_DB_USER=${{ secrets.PROD_DB_USER }}
+          PROD_DB_PASS=${{ secrets.PROD_DB_PASS }}
+          PROD_DB_PORT=3306
+          EOF
+
+      - name: Deploy file ke InfinityFree (htdocs)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftpupload.net
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          server-dir: /htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/uploads/**
+            **/*.sql
+            **/README.md
+            **/.env.example
