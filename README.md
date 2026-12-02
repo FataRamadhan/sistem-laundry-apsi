@@ -52,8 +52,9 @@ Aplikasi ini dibangun secara ketat hanya berdasarkan kebutuhan pada Data Flow Di
 
 ### 4.0 Lihat Status Pesanan (Pelanggan - Publik Tanpa Login)
 - Dapat diakses langsung melalui file `cek_status.php`.
-- Menerima parameter URL dari QR Code nota (`?no_pesanan=...&no_hp=...`) untuk auto-fill dan auto-track.
-- Memverifikasi kecocokan nomor pesanan dan nomor HP ke D1 dan D2; menampilkan pesan baku **"Data tidak tersedia"** jika tidak cocok.
+- Pelanggan cukup memasukkan **Nomor HP** untuk melihat seluruh riwayat pesanannya (diurutkan **terbaru di paling atas**); menampilkan pesan baku **"Data tidak tersedia"** jika Nomor HP tidak ditemukan di D1/D2.
+- Demi privasi, pada mode pencarian Nomor HP sebagian data sensitif (Nama, Alamat, No. Pesanan) **disamarkan** namun tetap dapat dikenali pelanggan, sedangkan Rincian Item, Total Harga, dan Foto disembunyikan.
+- Pelanggan dapat memasukkan **Nomor Pesanan** (atau scan QR Code nota `?no_pesanan=...&no_hp=...`) untuk membuka **detail lengkap & Nota Digital** tanpa penyamaran.
 - Auto-refresh / polling otomatis setiap ± 30 detik untuk tampilan real-time.
 
 ### 5.0 Kelola Cucian Tanpa Pemilik (Khusus Pemilik)
