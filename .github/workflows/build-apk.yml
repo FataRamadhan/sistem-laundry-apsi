@@ -33,9 +33,12 @@ jobs:
         working-directory: android
         run: gradle assembleDebug --no-daemon
 
+      - name: Rename file APK menjadi Raisya-Laundry.apk
+        run: mv android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Raisya-Laundry.apk
+
       - name: Upload APK ke GitHub Actions Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Raisya-Laundry-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/Raisya-Laundry.apk
           retention-days: 90
