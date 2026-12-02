@@ -12,6 +12,9 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     <title>Raisya Laundry - Sistem Pengelolaan Laundry</title>
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
     <link rel="apple-touch-icon" href="assets/img/logo-raisya.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -19,9 +22,9 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
             theme: {
                 extend: {
                     colors: {
-                        primary: '#2563eb',
-                        primaryDark: '#1d4ed8',
-                        accent: '#0284c7'
+                        primary: '#0f766e',
+                        primaryDark: '#115e59',
+                        accent: '#0d9488'
                     }
                 }
             }
@@ -33,7 +36,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
     <style>
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
             margin: 0;
             padding: 0;
@@ -42,7 +45,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         /* Desktop View: Realistic Smartphone Mockup Frame */
         @media (min-width: 640px) {
             body {
-                background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%);
+                background: radial-gradient(circle at 50% 20%, #292524 0%, #18181b 100%);
                 min-height: 100vh;
                 display: flex;
                 align-items: center;
@@ -55,7 +58,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                 max-height: 94vh;
                 background: #ffffff;
                 border-radius: 46px;
-                border: 11px solid #0f172a;
+                border: 11px solid #18181b;
                 outline: 2px solid rgba(255, 255, 255, 0.1);
                 box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
                 overflow: hidden;
@@ -132,7 +135,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         }
     </style>
 </head>
-<body class="antialiased text-slate-800">
+<body class="antialiased text-stone-800">
 
 <!-- FLOATING TOAST CONTAINER -->
 <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-[9999] w-[90%] max-w-[380px] pointer-events-none flex flex-col space-y-2"></div>
@@ -141,12 +144,12 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 <div class="phone-bezel">
 
     <!-- SIMULATED PHONE STATUS BAR (DESKTOP PREVIEW) -->
-    <div class="phone-status-bar bg-blue-600 text-white text-[11px] font-semibold px-6 py-2 items-center justify-between select-none tracking-tight flex-shrink-0 z-40">
+    <div class="phone-status-bar bg-teal-700 text-white text-[11px] font-semibold px-6 py-2 items-center justify-between select-none tracking-tight flex-shrink-0 z-40">
         <span id="statusBarClock">09:41</span>
         <!-- Notch / Dynamic Island -->
         <div class="w-20 h-4 bg-slate-900/60 rounded-full flex items-center justify-center space-x-1">
             <div class="w-1.5 h-1.5 rounded-full bg-slate-800"></div>
-            <div class="w-2.5 h-1 rounded-full bg-blue-400/40"></div>
+            <div class="w-2.5 h-1 rounded-full bg-teal-500/40"></div>
         </div>
         <!-- Status Icons -->
         <div class="flex items-center space-x-1.5 text-[10px]">
@@ -157,13 +160,13 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     </div>
 
     <!-- TOP APP BAR -->
-    <header class="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white p-4 sticky top-0 z-30 shadow-md flex-shrink-0">
+    <header class="bg-teal-700 text-white p-4 sticky top-0 z-30 shadow-md flex-shrink-0">
         <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2.5">
                 <img src="assets/img/logo-raisya.png" alt="Raisya Laundry" class="w-9 h-9 rounded-xl shadow-inner object-cover border border-white/25">
                 <div>
                     <h1 class="text-base font-bold tracking-tight">Raisya Laundry</h1>
-                    <p class="text-[11px] text-blue-100 font-medium">Bersih, Wangi & Rapih</p>
+                    <p class="text-[11px] text-teal-100 font-medium">Bersih, Wangi & Rapih</p>
                 </div>
             </div>
 
@@ -172,7 +175,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                 <?php if ($currentUser): ?>
                     <div class="text-right">
                         <span class="block text-xs font-semibold leading-tight"><?= htmlspecialchars($currentUser['username']) ?></span>
-                        <span class="inline-block text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-medium text-blue-100">
+                        <span class="inline-block text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-medium text-teal-100">
                             <?= htmlspecialchars($currentUser['peran']) ?>
                         </span>
                     </div>
@@ -190,50 +193,54 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     </header>
 
     <!-- CONTENT SCROLLABLE AREA -->
-    <main class="flex-1 overflow-y-auto p-4 hide-scrollbar relative bg-slate-50/50 pb-6" id="mainAppContent">
+    <main class="flex-1 overflow-y-auto p-4 hide-scrollbar relative bg-stone-50 pb-6" id="mainAppContent">
         <?php if (!$currentUser): ?>
         <!-- ========================================================== -->
         <!-- VIEW: LOGIN PENGGUNA (D6 Akun Pengguna) -->
         <!-- ========================================================== -->
         <div id="viewLogin" class="py-6 space-y-6">
             <div class="text-center space-y-2">
-                <img src="assets/img/logo-raisya.png" alt="Logo Raisya Laundry" class="w-16 h-16 rounded-2xl mx-auto shadow-md border border-blue-100 object-cover">
-                <h2 class="text-xl font-bold text-slate-800">Masuk ke Raisya Laundry</h2>
-                <p class="text-xs text-slate-500 max-w-xs mx-auto">
+                <img src="assets/img/logo-raisya.png" alt="Logo Raisya Laundry" class="w-16 h-16 rounded-2xl mx-auto shadow-md border border-teal-100 object-cover">
+                <h2 class="text-xl font-bold text-stone-800">Masuk ke Raisya Laundry</h2>
+                <p class="text-xs text-stone-500 max-w-xs mx-auto">
                     Khusus Pemilik & Petugas Operasional. Pelanggan dapat langsung cek status cucian tanpa login.
                 </p>
             </div>
 
             <!-- Form Login -->
-            <form id="formLogin" onsubmit="event.preventDefault(); submitLogin();" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <form id="formLogin" onsubmit="event.preventDefault(); submitLogin();" class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
                 <div id="loginErrorAlert" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center space-x-2">
                     <i class="fa-solid fa-circle-exclamation flex-shrink-0"></i>
                     <span id="loginErrorMsg">Username atau kata sandi tidak cocok.</span>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Username Akun</label>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Username Akun</label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-stone-400">
                             <i class="fa-solid fa-user text-sm"></i>
                         </span>
                         <input type="text" id="loginUsername" required placeholder="Masukkan username" 
-                               class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-600 outline-none transition">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Kata Sandi</label>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Kata Sandi</label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-stone-400">
                             <i class="fa-solid fa-lock text-sm"></i>
                         </span>
                         <input type="password" id="loginPassword" required placeholder="Masukkan kata sandi" 
-                               class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               class="w-full pl-9 pr-10 py-2.5 text-sm rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 focus:border-teal-600 outline-none transition">
+                        <button type="button" onclick="toggleLoginPassword()" title="Tampilkan/Sembunyikan Kata Sandi"
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-600 transition">
+                            <i id="loginPasswordEye" class="fa-solid fa-eye text-sm"></i>
+                        </button>
                     </div>
                 </div>
 
-                <button type="submit" id="btnLoginSubmit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-md shadow-blue-500/20 active:scale-[0.98] transition flex items-center justify-center space-x-2 text-sm">
+                <button type="submit" id="btnLoginSubmit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2.5 px-4 rounded-xl shadow-md shadow-teal-700/20 active:scale-[0.98] transition flex items-center justify-center space-x-2 text-sm">
                     <i class="fa-solid fa-right-to-bracket"></i>
                     <span>Masuk</span>
                 </button>
@@ -241,7 +248,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
             <!-- Link Pelanggan Publik -->
             <div class="text-center pt-2">
-                <a href="cek_status.php" class="inline-flex items-center space-x-1.5 text-xs text-blue-600 hover:text-blue-800 font-semibold bg-blue-50 hover:bg-blue-100 px-4 py-2.5 rounded-full transition active:scale-95 shadow-xs">
+                <a href="cek_status.php" class="inline-flex items-center space-x-1.5 text-xs text-teal-700 hover:text-teal-900 font-semibold bg-teal-50 hover:bg-teal-100 px-4 py-2.5 rounded-full transition active:scale-95 shadow-xs">
                     <i class="fa-solid fa-eye"></i>
                     <span>Pelanggan? Cek Status Cucian Tanpa Login</span>
                 </a>
@@ -254,10 +261,10 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         <!-- ========================================================== -->
         <section id="tabDashboard" class="space-y-4">
             <!-- Greeting Banner -->
-            <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 text-white p-4 rounded-2xl shadow-md">
+            <div class="bg-gradient-to-br from-teal-700 to-teal-900 text-white p-4 rounded-2xl shadow-md">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-[11px] text-blue-100 font-medium">Selamat Datang,</p>
+                        <p class="text-[11px] text-teal-100 font-medium">Selamat Datang,</p>
                         <h2 class="text-base font-bold leading-tight"><?= htmlspecialchars($currentUser['username']) ?></h2>
                         <span class="inline-block mt-1 text-[10px] bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">
                             <?= htmlspecialchars($currentUser['peran']) ?> • Raisya Laundry
@@ -271,19 +278,19 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
             <!-- Ringkasan Status Cucian -->
             <div class="grid grid-cols-2 gap-2.5">
-                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-semibold text-slate-500">Masuk Hari Ini</span>
-                        <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs">
+                        <span class="text-[11px] font-semibold text-stone-500">Masuk Hari Ini</span>
+                        <span class="w-7 h-7 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center text-xs">
                             <i class="fa-solid fa-calendar-day"></i>
                         </span>
                     </div>
-                    <p class="text-xl font-extrabold text-slate-800" id="dashHariIni">0</p>
+                    <p class="text-xl font-extrabold text-stone-800" id="dashHariIni">0</p>
                 </div>
 
-                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-semibold text-slate-500">Perlu Dicuci</span>
+                        <span class="text-[11px] font-semibold text-stone-500">Perlu Dicuci</span>
                         <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xs">
                             <i class="fa-solid fa-basket-shopping"></i>
                         </span>
@@ -291,9 +298,9 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     <p class="text-xl font-extrabold text-amber-600" id="dashPerluDicuci">0</p>
                 </div>
 
-                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-semibold text-slate-500">Sedang Diproses</span>
+                        <span class="text-[11px] font-semibold text-stone-500">Sedang Diproses</span>
                         <span class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-xs">
                             <i class="fa-solid fa-soap"></i>
                         </span>
@@ -301,9 +308,9 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     <p class="text-xl font-extrabold text-cyan-700" id="dashDiproses">0</p>
                 </div>
 
-                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs">
                     <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-semibold text-slate-500">Siap Diambil/Antar</span>
+                        <span class="text-[11px] font-semibold text-stone-500">Siap Diambil/Antar</span>
                         <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
                             <i class="fa-solid fa-circle-check"></i>
                         </span>
@@ -314,8 +321,8 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
             <?php if ($currentUser['peran'] === 'Pemilik'): ?>
             <!-- Ringkasan Omzet (Khusus Pemilik) -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center">
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
+                <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center">
                     <i class="fa-solid fa-wallet text-emerald-600 mr-1.5"></i> Ringkasan Pendapatan
                 </h3>
                 <div class="grid grid-cols-2 gap-2.5">
@@ -323,30 +330,30 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                         <span class="text-[10px] font-semibold text-emerald-700 block">Hari Ini</span>
                         <span class="text-sm font-extrabold text-emerald-800" id="dashOmzetHari">Rp 0</span>
                     </div>
-                    <div class="bg-blue-50/70 border border-blue-200/70 rounded-xl p-2.5">
-                        <span class="text-[10px] font-semibold text-blue-700 block">Bulan Ini</span>
-                        <span class="text-sm font-extrabold text-blue-800" id="dashOmzetBulan">Rp 0</span>
+                    <div class="bg-teal-50/70 border border-teal-200/70 rounded-xl p-2.5">
+                        <span class="text-[10px] font-semibold text-teal-800 block">Bulan Ini</span>
+                        <span class="text-sm font-extrabold text-teal-900" id="dashOmzetBulan">Rp 0</span>
                     </div>
                 </div>
             </div>
 
             <!-- Menu Cepat Pemilik -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Menu Cepat</h3>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
+                <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider">Menu Cepat</h3>
                 <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="switchTab('tabProses1')" class="p-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition">
+                    <button type="button" onclick="switchTab('tabProses1')" class="p-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition">
                         <i class="fa-solid fa-plus"></i>
                         <span>Catat Pesanan</span>
                     </button>
-                    <button type="button" onclick="switchTab('tabProses2')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
+                    <button type="button" onclick="switchTab('tabProses2')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-stone-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
                         <i class="fa-solid fa-magnifying-glass"></i>
                         <span>Cari Pesanan</span>
                     </button>
-                    <button type="button" onclick="switchTab('tabProses3')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
+                    <button type="button" onclick="switchTab('tabProses3')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-stone-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
                         <i class="fa-solid fa-arrows-rotate"></i>
                         <span>Kelola Status</span>
                     </button>
-                    <button type="button" onclick="switchTab('tabProses5')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
+                    <button type="button" onclick="switchTab('tabProses5')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-stone-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
                         <i class="fa-solid fa-box-open"></i>
                         <span>Barang Tertinggal</span>
                     </button>
@@ -382,14 +389,14 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
             </div>
             <?php else: ?>
             <!-- Menu Cepat Petugas Operasional -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Tugas Operasional</h3>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
+                <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider">Tugas Operasional</h3>
                 <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="openStatusWithFilter('Diterima')" class="p-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition">
+                    <button type="button" onclick="openStatusWithFilter('Diterima')" class="p-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm active:scale-95 transition">
                         <i class="fa-solid fa-soap"></i>
                         <span>Antrean Cuci</span>
                     </button>
-                    <button type="button" onclick="openStatusWithFilter('all')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
+                    <button type="button" onclick="openStatusWithFilter('all')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-stone-700 text-xs font-bold flex items-center justify-center space-x-1.5 active:scale-95 transition">
                         <i class="fa-solid fa-list-check"></i>
                         <span>Semua Pesanan</span>
                     </button>
@@ -398,45 +405,48 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
             <?php endif; ?>
 
             <!-- Ringkasan 3 Pesanan Aktif Terbaru (Tidak menampilkan semua pesanan sekaligus) -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Pesanan Aktif Terbaru</h3>
-                    <button type="button" onclick="switchTab('tabProses3')" class="text-[11px] font-semibold text-blue-600 hover:text-blue-800">
+                    <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider">Pesanan Aktif Terbaru</h3>
+                    <button type="button" onclick="switchTab('tabProses3')" class="text-[11px] font-semibold text-teal-700 hover:text-teal-900">
                         Lihat Semua &rarr;
                     </button>
                 </div>
                 <div id="dashRecentList" class="space-y-2">
-                    <p class="text-xs text-slate-400 text-center py-3">Memuat ringkasan...</p>
+                    <div class="animate-pulse space-y-2">
+                        <div class="h-12 bg-stone-100 rounded-xl"></div>
+                        <div class="h-12 bg-stone-100 rounded-xl"></div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- TAB: CATAT PESANAN (KHUSUS PEMILIK) -->
         <section id="tabProses1" class="space-y-4 hidden">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <div class="flex items-center justify-between pb-2 border-b border-stone-200">
                 <div>
-                    <h2 class="text-base font-bold text-slate-800 flex items-center">
-                        <i class="fa-solid fa-file-circle-plus text-blue-600 mr-2"></i> Catat Pesanan Baru
+                    <h2 class="text-base font-bold text-stone-800 flex items-center">
+                        <i class="fa-solid fa-file-circle-plus text-teal-700 mr-2"></i> Catat Pesanan Baru
                     </h2>
-                    <p class="text-xs text-slate-500">Input data pesanan cucian pelanggan Raisya Laundry</p>
+                    <p class="text-xs text-stone-500">Input data pesanan cucian pelanggan Raisya Laundry</p>
                 </div>
             </div>
 
             <form id="formCatatPesanan" onsubmit="event.preventDefault(); openKonfirmasiPesananModal();" class="space-y-4">
                 <!-- Data Pelanggan -->
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
-                        <span><i class="fa-solid fa-address-card text-blue-500 mr-1.5"></i> Data Pelanggan</span>
-                        <span class="text-[10px] font-normal text-blue-600">Auto-fill Otomatis</span>
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-3">
+                    <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center justify-between">
+                        <span><i class="fa-solid fa-address-card text-teal-600 mr-1.5"></i> Data Pelanggan</span>
+                        <span class="text-[10px] font-normal text-teal-700">Auto-fill Otomatis</span>
                     </h3>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor HP Pelanggan <span class="text-rose-500">*</span></label>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Nomor HP Pelanggan <span class="text-rose-500">*</span></label>
                         <div class="flex space-x-2">
                             <input type="tel" id="inputNoHp" required placeholder="08xxxxxxxxxx" onblur="checkPelangganLama(this.value)"
-                                   class="flex-1 px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                   class="flex-1 px-3 py-2 text-sm rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none">
                             <button type="button" onclick="checkPelangganLama(document.getElementById('inputNoHp').value)" 
-                                    class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center space-x-1 active:scale-95">
+                                    class="bg-slate-100 hover:bg-slate-200 text-stone-700 px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center space-x-1 active:scale-95">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                                 <span>Cek</span>
                             </button>
@@ -447,40 +457,40 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap Pelanggan <span class="text-rose-500">*</span></label>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Nama Lengkap Pelanggan <span class="text-rose-500">*</span></label>
                         <input type="text" id="inputNamaPelanggan" required placeholder="Nama Pelanggan" 
-                               class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                               class="w-full px-3 py-2 text-sm rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lengkap <span class="text-rose-500">*</span></label>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Alamat Lengkap <span class="text-rose-500">*</span></label>
                         <textarea id="inputAlamatPelanggan" required rows="2" placeholder="Alamat rumah / domisili" 
-                                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none resize-none"></textarea>
+                                  class="w-full px-3 py-2 text-sm rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none resize-none"></textarea>
                     </div>
                 </div>
 
                 <!-- Data Pesanan & Hitung Harga Otomatis -->
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                        <i class="fa-solid fa-scale-balanced text-indigo-500 mr-1.5"></i> Spesifikasi Pesanan
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-3">
+                    <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider">
+                        <i class="fa-solid fa-scale-balanced text-teal-600 mr-1.5"></i> Spesifikasi Pesanan
                     </h3>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Masuk <span class="text-rose-500">*</span></label>
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">Tanggal Masuk <span class="text-rose-500">*</span></label>
                             <input type="date" id="inputTanggalTitip" required value="<?= date('Y-m-d') ?>" 
-                                   class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                                   class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Berat Cucian (Kg) <span class="text-rose-500">*</span></label>
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">Berat Cucian (Kg) <span class="text-rose-500">*</span></label>
                             <input type="number" step="0.1" min="0.1" id="inputBerat" required placeholder="0.0" oninput="calculatePriceClient()" 
-                                   class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none font-bold">
+                                   class="w-full px-3 py-2 text-sm rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none font-bold">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Layanan <span class="text-rose-500">*</span></label>
-                        <select id="selectJenisLayanan" onchange="syncLamaPengerjaan(); calculatePriceClient();" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Jenis Layanan <span class="text-rose-500">*</span></label>
+                        <select id="selectJenisLayanan" onchange="syncLamaPengerjaan(); calculatePriceClient();" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none bg-white">
                             <option value="Reguler (2 Hari)">Reguler (2 Hari) — Rp 6.000 / kg</option>
                             <option value="Kilat (1 Hari)">Kilat (1 Hari) — Rp 7.000 / kg</option>
                             <option value="Ekspress (6 Jam)">Ekspress (6 Jam) — Rp 10.000 / kg</option>
@@ -489,8 +499,8 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Estimasi Lama Pengerjaan</label>
-                        <select id="selectLamaPengerjaan" onchange="calculatePriceClient()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Estimasi Lama Pengerjaan</label>
+                        <select id="selectLamaPengerjaan" onchange="calculatePriceClient()" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none bg-white">
                             <option value="2 Hari">2 Hari</option>
                             <option value="1 Hari">1 Hari</option>
                             <option value="6 Jam">6 Jam</option>
@@ -498,43 +508,43 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     </div>
 
                     <!-- Kartu Total Harga Otomatis -->
-                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-3 flex items-center justify-between">
+                    <div class="bg-teal-50/80 border border-teal-200 rounded-xl p-3 flex items-center justify-between">
                         <div>
-                            <span class="text-[11px] text-blue-700 font-semibold block">Total Pembayaran:</span>
-                            <span class="text-xs text-slate-500" id="priceFormulaPreview">0 kg × tarif</span>
+                            <span class="text-[11px] text-teal-800 font-semibold block">Total Pembayaran:</span>
+                            <span class="text-xs text-stone-500" id="priceFormulaPreview">0 kg × tarif</span>
                         </div>
                         <div class="text-right">
-                            <span class="text-lg font-extrabold text-blue-700" id="totalHargaText">Rp 0</span>
+                            <span class="text-lg font-extrabold text-teal-800" id="totalHargaText">Rp 0</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Foto Bukti Cucian (Opsional) -->
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                            <i class="fa-solid fa-camera text-blue-500 mr-1.5"></i> Foto Bukti Pesanan (Opsional)
+                        <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider">
+                            <i class="fa-solid fa-camera text-teal-600 mr-1.5"></i> Foto Bukti Pesanan (Opsional)
                         </h3>
-                        <span class="text-[10px] text-slate-400">Tidak wajib</span>
+                        <span class="text-[10px] text-stone-400">Tidak wajib</span>
                     </div>
                     <input type="file" id="inputFotoPesanan" accept="image/*" capture="environment" onchange="previewFotoPesanan(this)"
-                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                           class="w-full text-xs text-stone-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-800 hover:file:bg-teal-100">
                     <div id="previewFotoPesananWrap" class="hidden relative w-full">
-                        <img id="previewFotoPesananImg" src="" alt="Preview Foto Pesanan" class="w-full max-h-40 object-cover rounded-xl border border-slate-200">
+                        <img id="previewFotoPesananImg" src="" alt="Preview Foto Pesanan" class="w-full max-h-40 object-cover rounded-xl border border-stone-200">
                         <button type="button" onclick="clearFotoPesanan()" class="absolute top-2 right-2 bg-rose-600 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center shadow">
                             <i class="fa-solid fa-times"></i>
                         </button>
                     </div>
-                    <p class="text-[11px] text-slate-400 italic">Ambil atau unggah foto cucian sebagai bukti jika diperlukan.</p>
+                    <p class="text-[11px] text-stone-400 italic">Ambil atau unggah foto cucian sebagai bukti jika diperlukan.</p>
                 </div>
 
                 <!-- Rincian Item Cucian Opsional -->
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-3">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider">
                             <i class="fa-solid fa-tags text-amber-500 mr-1.5"></i> Rincian Item Cucian (Opsional)
                         </h3>
-                        <button type="button" onclick="tambahBarisItem()" class="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center space-x-1 active:scale-95">
+                        <button type="button" onclick="tambahBarisItem()" class="text-xs text-teal-700 hover:text-teal-900 font-semibold flex items-center space-x-1 active:scale-95">
                             <i class="fa-solid fa-plus-circle"></i>
                             <span>Tambah Item</span>
                         </button>
@@ -542,35 +552,35 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     <div id="containerRincianItem" class="space-y-2.5">
                         <!-- Baris item ditambahkan dinamis -->
                     </div>
-                    <p class="text-[11px] text-slate-400 italic">Tambahkan detail pakaian berharga/khusus seperti warna, merek, atau kondisi.</p>
+                    <p class="text-[11px] text-stone-400 italic">Tambahkan detail pakaian berharga/khusus seperti warna, merek, atau kondisi.</p>
                 </div>
 
                 <!-- Layanan Antar-Jemput Opsional -->
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-3">
                     <label class="flex items-center space-x-2.5 cursor-pointer">
-                        <input type="checkbox" id="checkAntarJemput" onchange="toggleAntarJemput(this.checked)" class="w-4 h-4 text-blue-600 rounded">
-                        <span class="text-xs font-bold text-slate-700">Gunakan Layanan Antar-Jemput</span>
+                        <input type="checkbox" id="checkAntarJemput" onchange="toggleAntarJemput(this.checked)" class="w-4 h-4 text-teal-700 rounded">
+                        <span class="text-xs font-bold text-stone-700">Gunakan Layanan Antar-Jemput</span>
                     </label>
 
-                    <div id="panelAntarJemput" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
+                    <div id="panelAntarJemput" class="hidden space-y-2.5 pt-2 border-t border-stone-100">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Layanan Antar-Jemput</label>
-                            <select id="selectAJJenis" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">Jenis Layanan Antar-Jemput</label>
+                            <select id="selectAJJenis" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none bg-white">
                                 <option value="Antar">Antar ke Alamat (Setelah Selesai)</option>
                                 <option value="Jemput">Jemput dari Alamat</option>
                                 <option value="Antar & Jemput">Antar & Jemput</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Antar-Jemput</label>
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">Alamat Antar-Jemput</label>
                             <textarea id="inputAJAlamat" rows="2" placeholder="Gunakan alamat pelanggan atau masukkan alamat tujuan lain" 
-                                      class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none resize-none"></textarea>
+                                      class="w-full px-3 py-2 text-sm rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none resize-none"></textarea>
                         </div>
                     </div>
                 </div>
 
                 <!-- Tombol Submit Form Catat Pesanan -->
-                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-2xl shadow-lg shadow-blue-500/25 active:scale-[0.98] transition flex items-center justify-center space-x-2 text-sm">
+                <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 px-4 rounded-2xl shadow-lg shadow-teal-700/20 active:scale-[0.98] transition flex items-center justify-center space-x-2 text-sm">
                     <i class="fa-solid fa-check"></i>
                     <span>Tinjau & Konfirmasi Pesanan</span>
                 </button>
@@ -579,22 +589,22 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
         <!-- TAB 2: CARI PESANAN (KHUSUS PEMILIK) -->
         <section id="tabProses2" class="space-y-4 hidden">
-            <div class="pb-2 border-b border-slate-200">
-                <h2 class="text-base font-bold text-slate-800 flex items-center">
-                    <i class="fa-solid fa-magnifying-glass text-blue-600 mr-2"></i> Cari Pesanan
+            <div class="pb-2 border-b border-stone-200">
+                <h2 class="text-base font-bold text-stone-800 flex items-center">
+                    <i class="fa-solid fa-magnifying-glass text-teal-700 mr-2"></i> Cari Pesanan
                 </h2>
-                <p class="text-xs text-slate-500">Cari berdasarkan nama pelanggan, tanggal masuk, ciri barang, atau nomor pesanan</p>
+                <p class="text-xs text-stone-500">Cari berdasarkan nama pelanggan, tanggal masuk, ciri barang, atau nomor pesanan</p>
             </div>
 
             <!-- Search Bar -->
             <div class="relative">
                 <input type="text" id="inputPencarian" placeholder="Ketik nama, tgl (YYYY-MM-DD), ciri, no pesanan..." 
                        oninput="debounceSearch()" 
-                       class="w-full pl-10 pr-10 py-2.5 text-xs rounded-2xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none shadow-xs">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                       class="w-full pl-10 pr-10 py-2.5 text-xs rounded-2xl border border-stone-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-600 outline-none shadow-xs">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400">
                     <i class="fa-solid fa-search text-xs"></i>
                 </span>
-                <button onclick="clearSearch()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 active:scale-95">
+                <button onclick="clearSearch()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-stone-400 hover:text-stone-600 active:scale-95">
                     <i class="fa-solid fa-times text-xs"></i>
                 </button>
             </div>
@@ -616,26 +626,26 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
         <!-- TAB 3: KELOLA STATUS & ANTAR-JEMPUT (PEMILIK & PETUGAS) -->
         <section id="tabProses3" class="space-y-4 hidden">
-            <div class="pb-2 border-b border-slate-200 flex items-center justify-between">
+            <div class="pb-2 border-b border-stone-200 flex items-center justify-between">
                 <div>
-                    <h2 class="text-base font-bold text-slate-800 flex items-center">
-                        <i class="fa-solid fa-arrows-rotate text-blue-600 mr-2"></i> Kelola Status Cucian
+                    <h2 class="text-base font-bold text-stone-800 flex items-center">
+                        <i class="fa-solid fa-arrows-rotate text-teal-700 mr-2"></i> Kelola Status Cucian
                     </h2>
-                    <p class="text-xs text-slate-500">Pembaruan status pengerjaan & layanan antar-jemput</p>
+                    <p class="text-xs text-stone-500">Pembaruan status pengerjaan & layanan antar-jemput</p>
                 </div>
-                <button onclick="loadStatusOrders()" class="text-xs text-blue-600 hover:text-blue-800 font-semibold p-1.5 rounded-lg bg-blue-50 active:scale-95">
+                <button onclick="loadStatusOrders()" class="text-xs text-teal-700 hover:text-teal-900 font-semibold p-1.5 rounded-lg bg-teal-50 active:scale-95">
                     <i class="fa-solid fa-rotate-right"></i>
                 </button>
             </div>
 
             <!-- Filter Status Baku Stepper -->
             <div class="overflow-x-auto pb-1 -mx-1 px-1 flex space-x-1.5 text-[11px] hide-scrollbar">
-                <button onclick="filterStatusTab('all')" class="status-filter-btn active px-3 py-1.5 rounded-xl font-semibold bg-blue-600 text-white shadow-xs whitespace-nowrap active:scale-95" data-filter="all">Semua</button>
-                <button onclick="filterStatusTab('Diterima')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Diterima">Diterima</button>
-                <button onclick="filterStatusTab('Dicuci')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Dicuci">Dicuci</button>
-                <button onclick="filterStatusTab('Disetrika')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Disetrika">Disetrika</button>
-                <button onclick="filterStatusTab('Siap Diambil/Diantar')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Siap Diambil/Diantar">Siap</button>
-                <button onclick="filterStatusTab('Selesai')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Selesai">Selesai</button>
+                <button onclick="filterStatusTab('all')" class="status-filter-btn active px-3 py-1.5 rounded-xl font-semibold bg-teal-700 text-white shadow-xs whitespace-nowrap active:scale-95" data-filter="all">Semua</button>
+                <button onclick="filterStatusTab('Diterima')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-stone-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Diterima">Diterima</button>
+                <button onclick="filterStatusTab('Dicuci')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-stone-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Dicuci">Dicuci</button>
+                <button onclick="filterStatusTab('Disetrika')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-stone-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Disetrika">Disetrika</button>
+                <button onclick="filterStatusTab('Siap Diambil/Diantar')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-stone-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Siap Diambil/Diantar">Siap</button>
+                <button onclick="filterStatusTab('Selesai')" class="status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-stone-600 hover:bg-slate-200 whitespace-nowrap active:scale-95" data-filter="Selesai">Selesai</button>
             </div>
 
             <!-- List Orders for Process 3.0 -->
@@ -646,32 +656,32 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
         <!-- TAB 4: KELOLA CUCIAN TANPA PEMILIK (KHUSUS PEMILIK) -->
         <section id="tabProses5" class="space-y-4 hidden">
-            <div class="pb-2 border-b border-slate-200">
-                <h2 class="text-base font-bold text-slate-800 flex items-center">
-                    <i class="fa-solid fa-basket-shopping text-blue-600 mr-2"></i> Cucian Tanpa Pemilik
+            <div class="pb-2 border-b border-stone-200">
+                <h2 class="text-base font-bold text-stone-800 flex items-center">
+                    <i class="fa-solid fa-basket-shopping text-teal-700 mr-2"></i> Cucian Tanpa Pemilik
                 </h2>
-                <p class="text-xs text-slate-500">Pencatatan barang tertinggal di laundry</p>
+                <p class="text-xs text-stone-500">Pencatatan barang tertinggal di laundry</p>
             </div>
 
             <!-- Form Tambah Cucian Tanpa Pemilik -->
-            <form id="formCucianHilang" onsubmit="event.preventDefault(); submitCucianHilang();" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <form id="formCucianHilang" onsubmit="event.preventDefault(); submitCucianHilang();" class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-3">
+                <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider">
                     <i class="fa-solid fa-plus text-emerald-500 mr-1.5"></i> Catat Barang Tertinggal Baru
                 </h3>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Deskripsi Barang <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Deskripsi Barang <span class="text-rose-500">*</span></label>
                     <textarea id="inputDeskripsiCucian" required rows="2" placeholder="Contoh: Sajadah hijau tua, kemeja putih tanpa merek..." 
-                              class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none resize-none"></textarea>
+                              class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 outline-none resize-none"></textarea>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Foto Barang (Opsional)</label>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Foto Barang (Opsional)</label>
                     <input type="file" id="inputFotoCucian" accept="image/*" 
-                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                           class="w-full text-xs text-stone-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-800 hover:file:bg-teal-100">
                 </div>
 
-                <button type="submit" id="btnSubmitCucianHilang" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-3 rounded-xl text-xs flex items-center justify-center space-x-1.5 transition active:scale-[0.98]">
+                <button type="submit" id="btnSubmitCucianHilang" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2 px-3 rounded-xl text-xs flex items-center justify-center space-x-1.5 transition active:scale-[0.98]">
                     <i class="fa-solid fa-floppy-disk"></i>
                     <span>Simpan Barang Tertinggal</span>
                 </button>
@@ -679,9 +689,9 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
             <!-- List Data Cucian Tanpa Pemilik -->
             <div class="space-y-2.5">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
+                <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center justify-between">
                     <span>Daftar Cucian Tanpa Pemilik</span>
-                    <button onclick="loadCucianHilangList()" class="text-blue-600 hover:text-blue-800 text-[11px] font-semibold active:scale-95">
+                    <button onclick="loadCucianHilangList()" class="text-teal-700 hover:text-teal-900 text-[11px] font-semibold active:scale-95">
                         <i class="fa-solid fa-rotate-right"></i> Refresh
                     </button>
                 </h3>
@@ -695,36 +705,36 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
     <!-- BOTTOM NAVIGATION BAR (Khusus Pengguna Login) -->
     <?php if ($currentUser): ?>
-    <nav class="relative z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 flex-shrink-0 shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
+    <nav class="relative z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 flex-shrink-0 shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
         <div class="flex items-center justify-around py-1.5">
             <?php if ($currentUser['peran'] === 'Pemilik'): ?>
-                <button onclick="switchTab('tabDashboard')" id="navDashboard" class="nav-item active flex flex-col items-center text-blue-600 py-1 px-2 transition active:scale-90">
+                <button onclick="switchTab('tabDashboard')" id="navDashboard" class="nav-item active flex flex-col items-center text-teal-700 py-1 px-2 transition active:scale-90">
                     <i class="fa-solid fa-house text-base mb-0.5"></i>
                     <span class="text-[10px] font-semibold">Dashboard</span>
                 </button>
-                <button onclick="switchTab('tabProses1')" id="navProses1" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2 transition active:scale-90">
+                <button onclick="switchTab('tabProses1')" id="navProses1" class="nav-item flex flex-col items-center text-stone-400 hover:text-teal-700 py-1 px-2 transition active:scale-90">
                     <i class="fa-solid fa-file-circle-plus text-base mb-0.5"></i>
                     <span class="text-[10px] font-medium">Catat</span>
                 </button>
-                <button onclick="switchTab('tabProses2')" id="navProses2" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2 transition active:scale-90">
+                <button onclick="switchTab('tabProses2')" id="navProses2" class="nav-item flex flex-col items-center text-stone-400 hover:text-teal-700 py-1 px-2 transition active:scale-90">
                     <i class="fa-solid fa-magnifying-glass text-base mb-0.5"></i>
                     <span class="text-[10px] font-medium">Cari</span>
                 </button>
-                <button onclick="switchTab('tabProses3')" id="navProses3" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2 transition active:scale-90">
+                <button onclick="switchTab('tabProses3')" id="navProses3" class="nav-item flex flex-col items-center text-stone-400 hover:text-teal-700 py-1 px-2 transition active:scale-90">
                     <i class="fa-solid fa-arrows-rotate text-base mb-0.5"></i>
                     <span class="text-[10px] font-medium">Status</span>
                 </button>
-                <button onclick="switchTab('tabProses5')" id="navProses5" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-2 transition active:scale-90">
+                <button onclick="switchTab('tabProses5')" id="navProses5" class="nav-item flex flex-col items-center text-stone-400 hover:text-teal-700 py-1 px-2 transition active:scale-90">
                     <i class="fa-solid fa-basket-shopping text-base mb-0.5"></i>
                     <span class="text-[10px] font-medium">Tertinggal</span>
                 </button>
             <?php else: ?>
                 <!-- Petugas Operasional: Dashboard & Kelola Status -->
-                <button onclick="switchTab('tabDashboard')" id="navDashboard" class="nav-item active flex flex-col items-center text-blue-600 py-1 px-6 transition active:scale-95">
+                <button onclick="switchTab('tabDashboard')" id="navDashboard" class="nav-item active flex flex-col items-center text-teal-700 py-1 px-6 transition active:scale-95">
                     <i class="fa-solid fa-house text-base mb-0.5"></i>
                     <span class="text-[11px] font-semibold">Dashboard</span>
                 </button>
-                <button onclick="switchTab('tabProses3')" id="navProses3" class="nav-item flex flex-col items-center text-slate-400 hover:text-blue-600 py-1 px-6 transition active:scale-95">
+                <button onclick="switchTab('tabProses3')" id="navProses3" class="nav-item flex flex-col items-center text-stone-400 hover:text-teal-700 py-1 px-6 transition active:scale-95">
                     <i class="fa-solid fa-arrows-rotate text-base mb-0.5"></i>
                     <span class="text-[11px] font-medium">Kelola Status</span>
                 </button>
@@ -744,21 +754,21 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 <!-- REUSABLE GENERIC CONFIRMATION MODAL                                -->
 <!-- ================================================================== -->
 <div id="modalGenericConfirm" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden backdrop-blur-xs">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 border border-slate-100">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 border border-stone-100">
         <div class="flex items-center space-x-3">
             <div id="genConfirmIconWrap" class="w-11 h-11 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center text-lg flex-shrink-0">
                 <i id="genConfirmIcon" class="fa-solid fa-triangle-exclamation"></i>
             </div>
             <div>
-                <h3 id="genConfirmTitle" class="text-sm font-bold text-slate-800">Konfirmasi Tindakan</h3>
-                <p id="genConfirmMessage" class="text-xs text-slate-500 leading-relaxed mt-0.5">Apakah Anda yakin?</p>
+                <h3 id="genConfirmTitle" class="text-sm font-bold text-stone-800">Konfirmasi Tindakan</h3>
+                <p id="genConfirmMessage" class="text-xs text-stone-500 leading-relaxed mt-0.5">Apakah Anda yakin?</p>
             </div>
         </div>
         <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="closeGenericConfirm(false)" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition active:scale-95">
+            <button type="button" onclick="closeGenericConfirm(false)" class="w-full py-2.5 px-3 rounded-xl border border-stone-200 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition active:scale-95">
                 Batal
             </button>
-            <button type="button" id="btnGenConfirmAction" class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition active:scale-95">
+            <button type="button" id="btnGenConfirmAction" class="w-full py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md shadow-teal-700/20 transition active:scale-95">
                 Ya, Lanjutkan
             </button>
         </div>
@@ -769,49 +779,49 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 <!-- MODAL DIALOG KONFIRMASI SIMPAN PESANAN (Proses 1.0)                 -->
 <!-- ================================================================== -->
 <div id="modalKonfirmasiPesanan" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden backdrop-blur-xs">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 border border-slate-100">
-        <div class="flex items-center space-x-3 text-blue-600">
-            <div class="w-10 h-10 bg-blue-50 rounded-2xl flex items-center justify-center text-lg">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 border border-stone-100">
+        <div class="flex items-center space-x-3 text-teal-700">
+            <div class="w-10 h-10 bg-teal-50 rounded-2xl flex items-center justify-center text-lg">
                 <i class="fa-solid fa-clipboard-check"></i>
             </div>
             <div>
-                <h3 class="text-sm font-bold text-slate-800">Konfirmasi Simpan Pesanan</h3>
-                <p class="text-[11px] text-slate-500">Periksa kembali data sebelum menyimpan</p>
+                <h3 class="text-sm font-bold text-stone-800">Konfirmasi Simpan Pesanan</h3>
+                <p class="text-[11px] text-stone-500">Periksa kembali data sebelum menyimpan</p>
             </div>
         </div>
 
-        <div class="bg-slate-50 rounded-2xl p-3.5 text-xs space-y-2 border border-slate-200">
+        <div class="bg-stone-50 rounded-2xl p-3.5 text-xs space-y-2 border border-stone-200">
             <div class="flex justify-between">
-                <span class="text-slate-500">Pelanggan:</span>
-                <span class="font-bold text-slate-800" id="konfNama">-</span>
+                <span class="text-stone-500">Pelanggan:</span>
+                <span class="font-bold text-stone-800" id="konfNama">-</span>
             </div>
             <div class="flex justify-between">
-                <span class="text-slate-500">No. HP:</span>
-                <span class="font-mono text-slate-800" id="konfHp">-</span>
+                <span class="text-stone-500">No. HP:</span>
+                <span class="font-mono text-stone-800" id="konfHp">-</span>
             </div>
             <div class="flex justify-between">
-                <span class="text-slate-500">Layanan:</span>
-                <span class="font-semibold text-slate-800" id="konfLayanan">-</span>
+                <span class="text-stone-500">Layanan:</span>
+                <span class="font-semibold text-stone-800" id="konfLayanan">-</span>
             </div>
             <div class="flex justify-between">
-                <span class="text-slate-500">Berat Cucian:</span>
-                <span class="font-bold text-slate-800" id="konfBerat">-</span>
+                <span class="text-stone-500">Berat Cucian:</span>
+                <span class="font-bold text-stone-800" id="konfBerat">-</span>
             </div>
             <div class="flex justify-between">
-                <span class="text-slate-500">Status Awal:</span>
-                <span class="font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded">Diterima</span>
+                <span class="text-stone-500">Status Awal:</span>
+                <span class="font-bold text-teal-700 bg-teal-100 px-2 py-0.5 rounded">Diterima</span>
             </div>
-            <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-sm font-bold">
-                <span class="text-slate-700">Total Harga:</span>
-                <span class="text-blue-700 text-base" id="konfTotalHarga">Rp 0</span>
+            <div class="pt-2 border-t border-stone-200 flex justify-between items-center text-sm font-bold">
+                <span class="text-stone-700">Total Harga:</span>
+                <span class="text-teal-800 text-base" id="konfTotalHarga">Rp 0</span>
             </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="closeKonfirmasiPesananModal()" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition active:scale-95">
+            <button type="button" onclick="closeKonfirmasiPesananModal()" class="w-full py-2.5 px-3 rounded-xl border border-stone-200 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition active:scale-95">
                 Batal
             </button>
-            <button type="button" onclick="submitSimpanPesanan()" id="btnSubmitPesananFinal" class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition active:scale-95">
+            <button type="button" onclick="submitSimpanPesanan()" id="btnSubmitPesananFinal" class="w-full py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md shadow-teal-700/20 transition active:scale-95">
                 Ya, Simpan Pesanan
             </button>
         </div>
@@ -822,36 +832,36 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 <!-- MODAL NOTA DIGITAL & QR CODE                                       -->
 <!-- ================================================================== -->
 <div id="modalNotaDigital" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden backdrop-blur-xs">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4 border border-slate-100 hide-scrollbar">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4 border border-stone-100 hide-scrollbar">
         <!-- Printable Nota Area -->
-        <div id="printableNota" class="space-y-3.5 border-b border-dashed border-slate-300 pb-4">
+        <div id="printableNota" class="space-y-3.5 border-b border-dashed border-stone-300 pb-4">
             <div class="text-center">
-                <h2 class="text-base font-extrabold text-slate-800 tracking-tight">RAISYA LAUNDRY</h2>
-                <p class="text-[10px] text-slate-500 leading-tight">Menerima Jasa Laundry Kiloan / Satuan • Bersih, Wangi & Rapih</p>
-                <p class="text-[9px] text-slate-400">Jl. Regalia RT. 06/04 No. 14 Kel. Susukan Kec. Ciracas Jakarta Timur</p>
-                <p class="text-[9px] text-slate-400">HP / WA: 0857-7056-1561</p>
+                <h2 class="text-base font-extrabold text-stone-800 tracking-tight">RAISYA LAUNDRY</h2>
+                <p class="text-[10px] text-stone-500 leading-tight">Menerima Jasa Laundry Kiloan / Satuan • Bersih, Wangi & Rapih</p>
+                <p class="text-[9px] text-stone-400">Jl. Regalia RT. 06/04 No. 14 Kel. Susukan Kec. Ciracas Jakarta Timur</p>
+                <p class="text-[9px] text-stone-400">HP / WA: 0857-7056-1561</p>
             </div>
 
-            <div class="border-t border-b border-dashed border-slate-300 py-2 text-[11px] space-y-1">
+            <div class="border-t border-b border-dashed border-stone-300 py-2 text-[11px] space-y-1">
                 <div class="flex justify-between">
-                    <span class="text-slate-500">No. Pesanan:</span>
-                    <span class="font-mono font-bold text-slate-800" id="notaNoPesanan">-</span>
+                    <span class="text-stone-500">No. Pesanan:</span>
+                    <span class="font-mono font-bold text-stone-800" id="notaNoPesanan">-</span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500">Tanggal Masuk:</span>
-                    <span class="font-medium text-slate-700" id="notaTanggal">-</span>
+                    <span class="text-stone-500">Tanggal Masuk:</span>
+                    <span class="font-medium text-stone-700" id="notaTanggal">-</span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500">Estimasi Selesai:</span>
-                    <span class="font-semibold text-blue-700" id="notaEstimasiSelesai">-</span>
+                    <span class="text-stone-500">Estimasi Selesai:</span>
+                    <span class="font-semibold text-teal-800" id="notaEstimasiSelesai">-</span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500">Pelanggan:</span>
-                    <span class="font-bold text-slate-800" id="notaPelanggan">-</span>
+                    <span class="text-stone-500">Pelanggan:</span>
+                    <span class="font-bold text-stone-800" id="notaPelanggan">-</span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500">No. HP:</span>
-                    <span class="font-mono text-slate-700" id="notaHp">-</span>
+                    <span class="text-stone-500">No. HP:</span>
+                    <span class="font-mono text-stone-700" id="notaHp">-</span>
                 </div>
             </div>
 
@@ -861,21 +871,21 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     <span id="notaLayananText">Reguler (2 Hari)</span>
                     <span class="font-bold" id="notaBeratText">0 kg</span>
                 </div>
-                <div class="flex justify-between text-slate-500 text-[11px]">
+                <div class="flex justify-between text-stone-500 text-[11px]">
                     <span id="notaDurasiText">2 Hari</span>
-                    <span class="text-blue-600 font-semibold" id="notaStatusAwal">Status: Diterima</span>
+                    <span class="text-teal-700 font-semibold" id="notaStatusAwal">Status: Diterima</span>
                 </div>
-                <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-sm font-bold">
+                <div class="pt-2 border-t border-stone-200 flex justify-between items-center text-sm font-bold">
                     <span>TOTAL PEMBAYARAN:</span>
-                    <span class="text-base text-blue-700 font-extrabold" id="notaTotalHarga">Rp 0</span>
+                    <span class="text-base text-teal-800 font-extrabold" id="notaTotalHarga">Rp 0</span>
                 </div>
             </div>
 
             <!-- QR Code Section untuk Cek Status Publik -->
             <div class="text-center pt-2">
-                <p class="text-[10px] font-semibold text-slate-600 mb-1.5">Scan QR untuk Lihat Nota Digital & Status Cucian:</p>
-                <div id="notaQrCodeContainer" class="flex justify-center p-2 bg-white rounded-xl border border-slate-200 inline-block mx-auto"></div>
-                <p class="text-[9px] text-slate-400 mt-1 font-mono break-all" id="notaLinkUrl">-</p>
+                <p class="text-[10px] font-semibold text-stone-600 mb-1.5">Scan QR untuk Lihat Nota Digital & Status Cucian:</p>
+                <div id="notaQrCodeContainer" class="flex justify-center p-2 bg-white rounded-xl border border-stone-200 inline-block mx-auto"></div>
+                <p class="text-[9px] text-stone-400 mt-1 font-mono break-all" id="notaLinkUrl">-</p>
             </div>
         </div>
 
@@ -886,12 +896,12 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     <i class="fa-solid fa-print"></i>
                     <span>Cetak Nota</span>
                 </button>
-                <a id="notaBtnBukaCek" href="#" target="_blank" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center justify-center space-x-1.5 shadow active:scale-95 transition">
+                <a id="notaBtnBukaCek" href="#" target="_blank" class="py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs flex items-center justify-center space-x-1.5 shadow active:scale-95 transition">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     <span>Buka Cek Status</span>
                 </a>
             </div>
-            <button type="button" onclick="closeNotaModal()" class="w-full py-2 px-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition active:scale-95">
+            <button type="button" onclick="closeNotaModal()" class="w-full py-2 px-3 rounded-xl border border-stone-200 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition active:scale-95">
                 Selesai / Transaksi Baru
             </button>
         </div>
@@ -902,46 +912,46 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 <!-- MODAL DETAIL PESANAN LENGKAP (Proses 2.0 & 3.0)                    -->
 <!-- ================================================================== -->
 <div id="modalDetailPesanan" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden backdrop-blur-xs">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4 border border-slate-100 hide-scrollbar">
-        <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4 border border-stone-100 hide-scrollbar">
+        <div class="flex items-center justify-between pb-2 border-b border-stone-200">
             <div>
-                <span class="text-[10px] font-mono font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded" id="detNoPesanan">-</span>
-                <h3 class="text-sm font-bold text-slate-800 mt-1" id="detNamaPelanggan">-</h3>
+                <span class="text-[10px] font-mono font-bold text-teal-800 bg-teal-100 px-2 py-0.5 rounded" id="detNoPesanan">-</span>
+                <h3 class="text-sm font-bold text-stone-800 mt-1" id="detNamaPelanggan">-</h3>
             </div>
-            <button onclick="closeDetailModal()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center transition active:scale-90">
+            <button onclick="closeDetailModal()" class="w-7 h-7 rounded-full bg-slate-100 text-stone-500 hover:bg-slate-200 flex items-center justify-center transition active:scale-90">
                 <i class="fa-solid fa-times text-xs"></i>
             </button>
         </div>
 
         <div class="text-xs space-y-3">
             <!-- Info Pelanggan -->
-            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
-                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Data Pelanggan</h4>
+            <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200 space-y-1">
+                <h4 class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Data Pelanggan</h4>
                 <p><strong>No. HP:</strong> <span id="detNoHp">-</span></p>
                 <p><strong>Alamat:</strong> <span id="detAlamat">-</span></p>
             </div>
 
             <!-- Info Pesanan -->
-            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
-                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Informasi Pesanan</h4>
+            <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200 space-y-1">
+                <h4 class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Informasi Pesanan</h4>
                 <p><strong>Tanggal Masuk:</strong> <span id="detTanggalTitip">-</span></p>
-                <p><strong>Estimasi Selesai:</strong> <span class="font-semibold text-blue-700" id="detEstimasiSelesai">-</span></p>
+                <p><strong>Estimasi Selesai:</strong> <span class="font-semibold text-teal-800" id="detEstimasiSelesai">-</span></p>
                 <p><strong>Layanan:</strong> <span id="detJenisLayanan">-</span> (<span id="detBerat">-</span> kg)</p>
                 <p><strong>Lama Pengerjaan:</strong> <span id="detLamaPengerjaan">-</span></p>
-                <p><strong>Total Pembayaran:</strong> <span class="font-bold text-blue-700" id="detTotalHarga">-</span></p>
+                <p><strong>Total Pembayaran:</strong> <span class="font-bold text-teal-800" id="detTotalHarga">-</span></p>
                 <p><strong>Status Cucian:</strong> <span class="font-bold text-emerald-600" id="detStatusPengerjaan">-</span></p>
                 <p><strong>Waktu Pembaruan:</strong> <span id="detWaktuPembaruan">-</span></p>
             </div>
 
             <!-- Foto Bukti Pesanan (Jika Ada) -->
-            <div id="detSectionFoto" class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5 hidden">
-                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Foto Bukti Pesanan</h4>
-                <img id="detFotoImg" src="" alt="Foto Bukti Pesanan" class="w-full max-h-48 object-cover rounded-xl border border-slate-200">
+            <div id="detSectionFoto" class="bg-stone-50 p-3 rounded-2xl border border-stone-200 space-y-1.5 hidden">
+                <h4 class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Foto Bukti Pesanan</h4>
+                <img id="detFotoImg" src="" alt="Foto Bukti Pesanan" class="w-full max-h-48 object-cover rounded-xl border border-stone-200">
             </div>
 
             <!-- Info Rincian Item -->
-            <div id="detSectionD3" class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5 hidden">
-                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Rincian Item Cucian</h4>
+            <div id="detSectionD3" class="bg-stone-50 p-3 rounded-2xl border border-stone-200 space-y-1.5 hidden">
+                <h4 class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Rincian Item Cucian</h4>
                 <ul id="detListD3" class="space-y-1 divide-y divide-slate-200 text-[11px]"></ul>
             </div>
 
@@ -954,8 +964,8 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
             </div>
 
             <!-- Info Riwayat Status -->
-            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1.5">
-                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Riwayat Status</h4>
+            <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200 space-y-1.5">
+                <h4 class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Riwayat Status</h4>
                 <div id="detListD7" class="space-y-2 text-[11px] max-h-40 overflow-y-auto hide-scrollbar"></div>
             </div>
         </div>
@@ -970,14 +980,14 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 <!-- MODAL UBAH STATUS PENGERJAAN & ANTAR-JEMPUT (Proses 3.0)           -->
 <!-- ================================================================== -->
 <div id="modalUbahStatus" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden backdrop-blur-xs">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 border border-slate-100">
-        <div class="flex items-center space-x-3 text-blue-600">
-            <div class="w-10 h-10 bg-blue-50 rounded-2xl flex items-center justify-center text-lg">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 border border-stone-100">
+        <div class="flex items-center space-x-3 text-teal-700">
+            <div class="w-10 h-10 bg-teal-50 rounded-2xl flex items-center justify-center text-lg">
                 <i class="fa-solid fa-pen-to-square"></i>
             </div>
             <div>
-                <h3 class="text-sm font-bold text-slate-800" id="ubahStatusModalTitle">Ubah Status Pengerjaan</h3>
-                <p class="text-[11px] text-slate-500" id="ubahStatusModalSubtitle">Verifikasi dan konfirmasi pembaruan</p>
+                <h3 class="text-sm font-bold text-stone-800" id="ubahStatusModalTitle">Ubah Status Pengerjaan</h3>
+                <p class="text-[11px] text-stone-500" id="ubahStatusModalSubtitle">Verifikasi dan konfirmasi pembaruan</p>
             </div>
         </div>
 
@@ -986,14 +996,14 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
         <div class="space-y-3">
             <div id="boxPilihanPengerjaan">
-                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Pilih Status Baku Baru:</label>
+                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Pilih Status Baku Baru:</label>
                 <div class="space-y-2 text-xs" id="radioStatusOptions">
                     <!-- Options inserted via JS -->
                 </div>
             </div>
 
             <div id="boxPilihanAntarJemput" class="hidden">
-                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Pilih Status Antar-Jemput Baru:</label>
+                <label class="block text-xs font-semibold text-stone-600 mb-1.5">Pilih Status Antar-Jemput Baru:</label>
                 <div class="space-y-2 text-xs" id="radioAJOptions">
                     <!-- AJ options inserted via JS -->
                 </div>
@@ -1001,10 +1011,10 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         </div>
 
         <div class="grid grid-cols-2 gap-2 pt-2">
-            <button type="button" onclick="closeUbahStatusModal()" class="py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition active:scale-95">
+            <button type="button" onclick="closeUbahStatusModal()" class="py-2.5 px-3 rounded-xl border border-stone-200 text-stone-700 font-semibold text-xs hover:bg-stone-50 transition active:scale-95">
                 Batal
             </button>
-            <button type="button" onclick="submitPerubahanStatus()" id="btnSubmitStatusFinal" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition active:scale-95">
+            <button type="button" onclick="submitPerubahanStatus()" id="btnSubmitStatusFinal" class="py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md shadow-teal-700/20 transition active:scale-95">
                 Konfirmasi Ubah
             </button>
         </div>
@@ -1034,7 +1044,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         toast.className = 'pointer-events-auto transform transition-all duration-300 ease-out translate-y-[-20px] opacity-0 flex items-start space-x-3 p-3.5 rounded-2xl shadow-xl backdrop-blur-md text-xs border';
 
         let bgStyle = 'bg-slate-900/95 text-white border-slate-700/80 shadow-slate-950/40';
-        let icon = '<i class="fa-solid fa-circle-info text-blue-400 text-sm mt-0.5"></i>';
+        let icon = '<i class="fa-solid fa-circle-info text-teal-400 text-sm mt-0.5"></i>';
 
         if (type === 'success') {
             bgStyle = 'bg-emerald-950/95 text-emerald-100 border-emerald-700/80 shadow-emerald-950/40';
@@ -1144,15 +1154,15 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
             const recentEl = document.getElementById('dashRecentList');
             if (recentEl) {
                 if (!d.pesanan_aktif_terbaru || d.pesanan_aktif_terbaru.length === 0) {
-                    recentEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">Belum ada pesanan aktif saat ini.</p>';
+                    recentEl.innerHTML = '<p class="text-xs text-stone-400 text-center py-3">Belum ada pesanan aktif saat ini.</p>';
                 } else {
                     recentEl.innerHTML = d.pesanan_aktif_terbaru.map(o => `
-                        <div onclick="openDetailModal(${o.id})" class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer flex items-center justify-between transition">
+                        <div onclick="openDetailModal(${o.id})" class="p-2.5 rounded-xl border border-stone-200 hover:bg-stone-50 cursor-pointer flex items-center justify-between transition">
                             <div>
-                                <p class="text-xs font-bold text-slate-800">${escapeHtml(o.nama_pelanggan)}</p>
-                                <p class="text-[10px] text-slate-500 font-mono">${escapeHtml(o.no_pesanan)} • ${escapeHtml(o.jenis_layanan)} (${o.berat} kg)</p>
+                                <p class="text-xs font-bold text-stone-800">${escapeHtml(o.nama_pelanggan)}</p>
+                                <p class="text-[10px] text-stone-500 font-mono">${escapeHtml(o.no_pesanan)} • ${escapeHtml(o.jenis_layanan)} (${o.berat} kg)</p>
                             </div>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
                                 ${escapeHtml(o.status_pengerjaan)}
                             </span>
                         </div>
@@ -1190,19 +1200,23 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
         // Hapus kelas aktif di tombol navigasi
         document.querySelectorAll('.nav-item').forEach(btn => {
-            btn.classList.remove('active', 'text-blue-600');
-            btn.classList.add('text-slate-400');
+            btn.classList.remove('active', 'text-teal-700');
+            btn.classList.add('text-stone-400');
         });
 
         // Tampilkan tab yang dipilih
         const activeTabEl = document.getElementById(tabId);
         if (activeTabEl) activeTabEl.classList.remove('hidden');
 
+        // Reset posisi scroll ke atas agar user tidak tersesat
+        const mainScroll = document.getElementById('mainAppContent');
+        if (mainScroll) mainScroll.scrollTo({ top: 0, behavior: 'smooth' });
+
         // Beri style aktif pada tombol nav terkait
         const activeNavBtn = document.getElementById(tabId.replace('tab', 'nav'));
         if (activeNavBtn) {
-            activeNavBtn.classList.add('active', 'text-blue-600');
-            activeNavBtn.classList.remove('text-slate-400');
+            activeNavBtn.classList.add('active', 'text-teal-700');
+            activeNavBtn.classList.remove('text-stone-400');
         }
 
         // Muat data spesifik tab jika perlu
@@ -1220,6 +1234,19 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     // ----------------------------------------------------------------
     // AUTENTIKASI PENGGUNA (D6 Akun Pengguna)
     // ----------------------------------------------------------------
+    function toggleLoginPassword() {
+        const input = document.getElementById('loginPassword');
+        const eye = document.getElementById('loginPasswordEye');
+        if (!input || !eye) return;
+        if (input.type === 'password') {
+            input.type = 'text';
+            eye.className = 'fa-solid fa-eye-slash text-sm';
+        } else {
+            input.type = 'password';
+            eye.className = 'fa-solid fa-eye text-sm';
+        }
+    }
+
     async function submitLogin() {
         const username = document.getElementById('loginUsername').value.trim();
         const password = document.getElementById('loginPassword').value.trim();
@@ -1365,16 +1392,16 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         const rowId = 'item_' + Date.now();
         const row = document.createElement('div');
         row.id = rowId;
-        row.className = 'grid grid-cols-12 gap-1.5 items-center bg-slate-50 p-2 rounded-xl border border-slate-200';
+        row.className = 'grid grid-cols-12 gap-1.5 items-center bg-stone-50 p-2 rounded-xl border border-stone-200';
         row.innerHTML = `
             <div class="col-span-4">
-                <input type="text" placeholder="Jenis (e.g. Kemeja)" class="item-jenis w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300">
+                <input type="text" placeholder="Jenis (e.g. Kemeja)" class="item-jenis w-full px-2 py-1.5 text-xs rounded-lg border border-stone-300">
             </div>
             <div class="col-span-2">
-                <input type="number" min="1" value="1" placeholder="Jml" class="item-jumlah w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300 text-center">
+                <input type="number" min="1" value="1" placeholder="Jml" class="item-jumlah w-full px-2 py-1.5 text-xs rounded-lg border border-stone-300 text-center">
             </div>
             <div class="col-span-5">
-                <input type="text" placeholder="Ciri (warna/merek)" class="item-ciri w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300">
+                <input type="text" placeholder="Ciri (warna/merek)" class="item-ciri w-full px-2 py-1.5 text-xs rounded-lg border border-stone-300">
             </div>
             <div class="col-span-1 text-right">
                 <button type="button" onclick="document.getElementById('${rowId}').remove()" class="text-rose-500 hover:text-rose-700 text-xs active:scale-90">
@@ -1568,7 +1595,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     alertNotFound.classList.remove('hidden');
                 } else {
                     alertNotFound.classList.add('hidden');
-                    resultsList.innerHTML = '<p class="text-xs text-center text-slate-400 py-6">Belum ada pesanan terdaftar.</p>';
+                    resultsList.innerHTML = '<p class="text-xs text-center text-stone-400 py-6">Belum ada pesanan terdaftar.</p>';
                 }
             }
         } catch (e) {
@@ -1582,7 +1609,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     async function loadStatusOrders() {
         const container = document.getElementById('statusOrdersList');
         if (!container) return;
-        container.innerHTML = '<div class="text-center py-6 text-xs text-slate-400"><i class="fa-solid fa-spinner fa-spin text-base mb-1"></i><p>Memuat data pesanan...</p></div>';
+        container.innerHTML = '<div class="animate-pulse space-y-2.5"><div class="h-24 bg-white border border-stone-200 rounded-2xl"></div><div class="h-24 bg-white border border-stone-200 rounded-2xl"></div><div class="h-24 bg-white border border-stone-200 rounded-2xl"></div></div>';
 
         try {
             const res = await fetch('api/pesanan.php');
@@ -1600,9 +1627,9 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         currentFilterTab = status;
         document.querySelectorAll('.status-filter-btn').forEach(btn => {
             if (btn.dataset.filter === status) {
-                btn.className = 'status-filter-btn active px-3 py-1.5 rounded-xl font-semibold bg-blue-600 text-white shadow-xs whitespace-nowrap active:scale-95';
+                btn.className = 'status-filter-btn active px-3 py-1.5 rounded-xl font-semibold bg-teal-700 text-white shadow-xs whitespace-nowrap active:scale-95';
             } else {
-                btn.className = 'status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap active:scale-95';
+                btn.className = 'status-filter-btn px-3 py-1.5 rounded-xl font-medium bg-slate-100 text-stone-600 hover:bg-slate-200 whitespace-nowrap active:scale-95';
             }
         });
         renderFilteredStatusOrders();
@@ -1617,7 +1644,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         }
 
         if (filtered.length === 0) {
-            container.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">Tidak ada pesanan dalam status ini.</div>';
+            container.innerHTML = '<div class="p-6 text-center text-xs text-stone-400">Tidak ada pesanan dalam status ini.</div>';
             return;
         }
 
@@ -1627,18 +1654,18 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     // Helper Pembuat Card Pesanan HTML
     function createOrderCardHtml(order, mode) {
         const statusColors = {
-            'Diterima': 'bg-blue-100 text-blue-700 border-blue-200',
+            'Diterima': 'bg-teal-100 text-teal-800 border-teal-200',
             'Dicuci': 'bg-cyan-100 text-cyan-700 border-cyan-200',
             'Disetrika': 'bg-purple-100 text-purple-700 border-purple-200',
             'Siap Diambil/Diantar': 'bg-amber-100 text-amber-700 border-amber-200',
             'Selesai': 'bg-emerald-100 text-emerald-700 border-emerald-200'
         };
-        const colorClass = statusColors[order.status_pengerjaan] || 'bg-slate-100 text-slate-700';
+        const colorClass = statusColors[order.status_pengerjaan] || 'bg-slate-100 text-stone-700';
 
         return `
-            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+            <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
                 <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                    <span class="text-[10px] font-mono font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
                         ${escapeHtml(order.no_pesanan)}
                     </span>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${colorClass}">
@@ -1648,10 +1675,10 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
                 <div class="flex justify-between items-start">
                     <div>
-                        <h4 class="text-xs font-bold text-slate-800">${escapeHtml(order.nama_pelanggan)}</h4>
-                        <p class="text-[11px] text-slate-500">${escapeHtml(order.jenis_layanan)} • ${order.berat} kg • ${escapeHtml(order.lama_pengerjaan)}</p>
+                        <h4 class="text-xs font-bold text-stone-800">${escapeHtml(order.nama_pelanggan)}</h4>
+                        <p class="text-[11px] text-stone-500">${escapeHtml(order.jenis_layanan)} • ${order.berat} kg • ${escapeHtml(order.lama_pengerjaan)}</p>
                     </div>
-                    <span class="text-xs font-bold text-slate-700">Rp ${Number(order.total_harga).toLocaleString('id-ID')}</span>
+                    <span class="text-xs font-bold text-stone-700">Rp ${Number(order.total_harga).toLocaleString('id-ID')}</span>
                 </div>
 
                 ${order.status_antar_jemput ? `
@@ -1661,15 +1688,15 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     </div>
                 ` : ''}
 
-                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <button onclick="openDetailModal(${order.id})" class="text-blue-600 hover:text-blue-800 font-semibold text-[11px] flex items-center space-x-1 active:scale-95 transition">
+                <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
+                    <button onclick="openDetailModal(${order.id})" class="text-teal-700 hover:text-teal-900 font-semibold text-[11px] flex items-center space-x-1 active:scale-95 transition">
                         <i class="fa-solid fa-circle-info"></i>
                         <span>Lihat Detail</span>
                     </button>
 
                     <div class="flex space-x-1.5">
                         <button onclick="openUbahStatusModal(${order.id}, 'pengerjaan', '${order.status_pengerjaan}')" 
-                                class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center space-x-1 active:scale-95">
+                                class="bg-teal-50 hover:bg-teal-100 text-teal-800 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center space-x-1 active:scale-95">
                             <i class="fa-solid fa-pen"></i>
                             <span>Status</span>
                         </button>
@@ -1701,9 +1728,9 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
             const container = document.getElementById('radioStatusOptions');
             container.innerHTML = STATUS_PENGERJAAN_BAKU.map(st => `
-                <label class="flex items-center justify-between p-2 rounded-xl border ${st === currentVal ? 'border-blue-500 bg-blue-50/50' : 'border-slate-200'} cursor-pointer hover:bg-slate-50 transition">
-                    <span class="font-medium text-slate-700">${st}</span>
-                    <input type="radio" name="optStatusPengerjaan" value="${st}" ${st === currentVal ? 'checked' : ''} class="w-4 h-4 text-blue-600">
+                <label class="flex items-center justify-between p-2 rounded-xl border ${st === currentVal ? 'border-teal-600 bg-teal-50/50' : 'border-stone-200'} cursor-pointer hover:bg-stone-50 transition">
+                    <span class="font-medium text-stone-700">${st}</span>
+                    <input type="radio" name="optStatusPengerjaan" value="${st}" ${st === currentVal ? 'checked' : ''} class="w-4 h-4 text-teal-700">
                 </label>
             `).join('');
         } else {
@@ -1714,8 +1741,8 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
             const container = document.getElementById('radioAJOptions');
             container.innerHTML = STATUS_AJ_BAKU.map(st => `
-                <label class="flex items-center justify-between p-2 rounded-xl border ${st === currentVal ? 'border-emerald-500 bg-emerald-50/50' : 'border-slate-200'} cursor-pointer hover:bg-slate-50 transition">
-                    <span class="font-medium text-slate-700">${st}</span>
+                <label class="flex items-center justify-between p-2 rounded-xl border ${st === currentVal ? 'border-emerald-500 bg-emerald-50/50' : 'border-stone-200'} cursor-pointer hover:bg-stone-50 transition">
+                    <span class="font-medium text-stone-700">${st}</span>
                     <input type="radio" name="optStatusAJ" value="${st}" ${st === currentVal ? 'checked' : ''} class="w-4 h-4 text-emerald-600">
                 </label>
             `).join('');
@@ -1822,7 +1849,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                     listD3.innerHTML = o.rincian_item.map(item => `
                         <li class="py-1 flex justify-between">
                             <span><strong>${escapeHtml(item.jenis)}</strong> (${item.jumlah}x)</span>
-                            <span class="text-slate-500">${escapeHtml(item.ciri_barang || '-')}</span>
+                            <span class="text-stone-500">${escapeHtml(item.ciri_barang || '-')}</span>
                         </li>
                     `).join('');
                 } else {
@@ -1844,13 +1871,13 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                 const listD7 = document.getElementById('detListD7');
                 if (o.riwayat_status && o.riwayat_status.length > 0) {
                     listD7.innerHTML = o.riwayat_status.map(rw => `
-                        <div class="border-l-2 border-blue-500 pl-2 py-0.5">
-                            <p class="font-semibold text-slate-800">${escapeHtml(rw.status)}</p>
-                            <p class="text-[10px] text-slate-400">${rw.waktu_pembaruan} • Oleh: ${escapeHtml(rw.diubah_oleh)}</p>
+                        <div class="border-l-2 border-teal-600 pl-2 py-0.5">
+                            <p class="font-semibold text-stone-800">${escapeHtml(rw.status)}</p>
+                            <p class="text-[10px] text-stone-400">${rw.waktu_pembaruan} • Oleh: ${escapeHtml(rw.diubah_oleh)}</p>
                         </div>
                     `).join('');
                 } else {
-                    listD7.innerHTML = '<p class="text-slate-400">Belum ada riwayat perubahan.</p>';
+                    listD7.innerHTML = '<p class="text-stone-400">Belum ada riwayat perubahan.</p>';
                 }
 
                 document.getElementById('modalDetailPesanan').classList.remove('hidden');
@@ -1872,7 +1899,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     async function loadCucianHilangList() {
         const container = document.getElementById('cucianHilangList');
         if (!container) return;
-        container.innerHTML = '<div class="text-center py-4 text-xs text-slate-400"><i class="fa-solid fa-spinner fa-spin"></i> Memuat...</div>';
+        container.innerHTML = '<div class="text-center py-4 text-xs text-stone-400"><i class="fa-solid fa-spinner fa-spin"></i> Memuat...</div>';
 
         try {
             const res = await fetch('api/cucian_hilang.php');
@@ -1880,28 +1907,28 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
             if (json.success && json.data) {
                 if (json.data.length === 0) {
-                    container.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Belum ada data cucian tanpa pemilik.</p>';
+                    container.innerHTML = '<p class="text-xs text-stone-400 text-center py-4">Belum ada data cucian tanpa pemilik.</p>';
                     return;
                 }
 
                 container.innerHTML = json.data.map(item => `
-                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                    <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs space-y-2">
                         <div class="flex items-start space-x-3">
                             ${item.foto ? `
-                                <img src="uploads/${escapeHtml(item.foto)}" alt="Foto Cucian" class="w-16 h-16 object-cover rounded-xl border border-slate-200 flex-shrink-0">
+                                <img src="uploads/${escapeHtml(item.foto)}" alt="Foto Cucian" class="w-16 h-16 object-cover rounded-xl border border-stone-200 flex-shrink-0">
                             ` : `
-                                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-xl flex items-center justify-center text-xl flex-shrink-0">
+                                <div class="w-16 h-16 bg-slate-100 text-stone-400 rounded-xl flex items-center justify-center text-xl flex-shrink-0">
                                     <i class="fa-solid fa-image"></i>
                                 </div>
                             `}
                             <div class="flex-1 text-xs">
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="text-[10px] text-slate-400">${item.waktu_ditemukan}</span>
+                                    <span class="text-[10px] text-stone-400">${item.waktu_ditemukan}</span>
                                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.status === 'Diserahkan' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
                                         ${item.status}
                                     </span>
                                 </div>
-                                <p class="text-slate-700 font-medium leading-relaxed">${escapeHtml(item.deskripsi_barang)}</p>
+                                <p class="text-stone-700 font-medium leading-relaxed">${escapeHtml(item.deskripsi_barang)}</p>
                                 ${item.waktu_diserahkan ? `
                                     <p class="text-[10px] text-emerald-600 mt-1">Diserahkan pada: ${item.waktu_diserahkan}</p>
                                 ` : ''}
@@ -1909,7 +1936,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                         </div>
 
                         ${item.status === 'Ditemukan' ? `
-                            <div class="pt-2 border-t border-slate-100 text-right">
+                            <div class="pt-2 border-t border-stone-100 text-right">
                                 <button onclick="updateStatusCucian(${item.id}, 'Diserahkan')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center space-x-1 ml-auto active:scale-95">
                                     <i class="fa-solid fa-hand-holding-hand"></i>
                                     <span>Tandai Diserahkan</span>

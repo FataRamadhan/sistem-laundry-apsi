@@ -6,6 +6,9 @@
     <title>Nota Digital & Cek Status - Raisya Laundry</title>
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
     <link rel="apple-touch-icon" href="assets/img/logo-raisya.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -13,9 +16,9 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#2563eb',
-                        primaryDark: '#1d4ed8',
-                        secondary: '#0ea5e9'
+                        primary: '#0f766e',
+                        primaryDark: '#115e59',
+                        secondary: '#0d9488'
                     }
                 }
             }
@@ -25,7 +28,7 @@
     <script src="assets/js/html5-qrcode.min.js"></script>
     <style>
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
             margin: 0;
             padding: 0;
@@ -34,7 +37,7 @@
         /* Desktop View: Realistic Smartphone Mockup Frame */
         @media (min-width: 640px) {
             body {
-                background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%);
+                background: radial-gradient(circle at 50% 20%, #292524 0%, #18181b 100%);
                 min-height: 100vh;
                 display: flex;
                 align-items: center;
@@ -47,7 +50,7 @@
                 max-height: 94vh;
                 background: #ffffff;
                 border-radius: 46px;
-                border: 11px solid #0f172a;
+                border: 11px solid #18181b;
                 outline: 2px solid rgba(255, 255, 255, 0.1);
                 box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
                 overflow: hidden;
@@ -100,7 +103,7 @@
         }
     </style>
 </head>
-<body class="antialiased text-slate-800">
+<body class="antialiased text-stone-800">
 
 <!-- FLOATING TOAST CONTAINER -->
 <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-[9999] w-[90%] max-w-[380px] pointer-events-none flex flex-col space-y-2"></div>
@@ -109,11 +112,11 @@
 <div class="phone-bezel">
 
     <!-- SIMULATED PHONE STATUS BAR (DESKTOP PREVIEW) -->
-    <div class="phone-status-bar bg-blue-600 text-white text-[11px] font-semibold px-6 py-2 items-center justify-between select-none tracking-tight flex-shrink-0 z-40">
+    <div class="phone-status-bar bg-teal-700 text-white text-[11px] font-semibold px-6 py-2 items-center justify-between select-none tracking-tight flex-shrink-0 z-40">
         <span id="statusBarClock">09:41</span>
         <div class="w-20 h-4 bg-slate-900/60 rounded-full flex items-center justify-center space-x-1">
             <div class="w-1.5 h-1.5 rounded-full bg-slate-800"></div>
-            <div class="w-2.5 h-1 rounded-full bg-blue-400/40"></div>
+            <div class="w-2.5 h-1 rounded-full bg-teal-500/40"></div>
         </div>
         <div class="flex items-center space-x-1.5 text-[10px]">
             <i class="fa-solid fa-signal"></i>
@@ -123,13 +126,13 @@
     </div>
 
     <!-- TOP APP BAR -->
-    <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-4 sticky top-0 z-30 shadow-md flex-shrink-0">
+    <header class="bg-teal-700 text-white p-4 sticky top-0 z-30 shadow-md flex-shrink-0">
         <div class="flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <img src="assets/img/logo-raisya.png" alt="Raisya Laundry" class="w-9 h-9 rounded-xl shadow-inner object-cover border border-white/25">
                 <div>
                     <h1 class="text-base font-bold leading-tight">Raisya Laundry</h1>
-                    <p class="text-[11px] text-blue-100 font-medium">Lacak Status & Riwayat Cucian</p>
+                    <p class="text-[11px] text-teal-100 font-medium">Lacak Status & Riwayat Cucian</p>
                 </div>
             </div>
             <a href="index.php" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition font-semibold flex items-center space-x-1 active:scale-95">
@@ -140,31 +143,31 @@
     </header>
 
     <!-- CONTENT SCROLLABLE AREA -->
-    <main class="flex-1 overflow-y-auto p-4 hide-scrollbar relative bg-slate-50/50 pb-8">
+    <main class="flex-1 overflow-y-auto p-4 hide-scrollbar relative bg-stone-50 pb-8">
         <!-- Form Pencarian Publik (Cukup Nomor HP) -->
-        <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs mb-4">
-            <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center">
-                <i class="fa-solid fa-phone-volume text-blue-600 mr-2"></i> Lacak Status Laundry Anda
+        <div class="bg-white rounded-3xl p-5 border border-stone-200/80 shadow-xs mb-4">
+            <h2 class="text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5 flex items-center">
+                <i class="fa-solid fa-phone-volume text-teal-700 mr-2"></i> Lacak Status Laundry Anda
             </h2>
-            <p class="text-xs text-slate-500 mb-3.5 leading-relaxed">
+            <p class="text-xs text-stone-500 mb-3.5 leading-relaxed">
                 Cukup masukkan <strong>Nomor HP</strong> Anda untuk melihat seluruh riwayat pesanan (terbaru di paling atas).
             </p>
 
             <form id="trackForm" onsubmit="event.preventDefault(); verifiedOrderNo = ''; fetchOrderStatus();" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor HP Terdaftar</label>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Nomor HP Terdaftar</label>
                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-stone-400">
                             <i class="fa-solid fa-phone text-sm"></i>
                         </span>
                         <input type="tel" id="no_hp" required placeholder="Contoh: 081234567890" 
-                               class="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                               class="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-600 outline-none transition">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-12 gap-2">
                     <button type="submit" id="btnSubmit" 
-                            class="col-span-7 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-3 rounded-xl shadow-md shadow-blue-500/20 active:scale-[0.98] transition flex items-center justify-center space-x-1.5 text-xs">
+                            class="col-span-7 bg-teal-700 hover:bg-teal-800 text-white font-semibold py-2.5 px-3 rounded-xl shadow-md shadow-teal-700/20 active:scale-[0.98] transition flex items-center justify-center space-x-1.5 text-xs">
                         <i class="fa-solid fa-magnifying-glass"></i>
                         <span>Cek Status</span>
                     </button>
@@ -191,15 +194,15 @@
         </div>
 
         <!-- Live Refresh Countdown Bar (Auto-refresh ± 30 detik) -->
-        <div id="liveTrackerBar" class="hidden mb-4 bg-blue-50 border border-blue-200 rounded-2xl p-3 flex items-center justify-between text-xs text-blue-800">
+        <div id="liveTrackerBar" class="hidden mb-4 bg-teal-50 border border-teal-200 rounded-2xl p-3 flex items-center justify-between text-xs text-teal-900">
             <div class="flex items-center space-x-2">
                 <span class="relative flex h-2.5 w-2.5">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-600"></span>
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-500 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-700"></span>
                 </span>
                 <span class="font-medium">Auto Refresh: <span id="countdownText" class="font-bold">30s</span></span>
             </div>
-            <button onclick="fetchOrderStatus(true);" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center space-x-1 active:scale-95 transition">
+            <button onclick="fetchOrderStatus(true);" class="text-teal-700 hover:text-teal-900 font-semibold flex items-center space-x-1 active:scale-95 transition">
                 <i class="fa-solid fa-rotate text-xs"></i>
                 <span>Refresh</span>
             </button>
@@ -208,10 +211,10 @@
         <!-- Container Daftar Riwayat Pesanan (Terbaru di Paling Atas) -->
         <div id="ordersListContainer" class="hidden space-y-4">
             <div class="flex items-center justify-between px-1">
-                <h3 class="text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <h3 class="text-xs font-bold text-stone-600 uppercase tracking-wider">
                     Riwayat Pesanan (<span id="totalOrdersCount">0</span>)
                 </h3>
-                <span class="text-[10px] text-slate-400 font-medium">Urutan: Terbaru di atas</span>
+                <span class="text-[10px] text-stone-400 font-medium">Urutan: Terbaru di atas</span>
             </div>
 
             <div id="ordersList" class="space-y-4">
@@ -249,7 +252,7 @@
         toast.className = 'pointer-events-auto transform transition-all duration-300 ease-out translate-y-[-20px] opacity-0 flex items-start space-x-3 p-3.5 rounded-2xl shadow-xl backdrop-blur-md text-xs border';
 
         let bgStyle = 'bg-slate-900/95 text-white border-slate-700/80 shadow-slate-950/40';
-        let icon = '<i class="fa-solid fa-circle-info text-blue-400 text-sm mt-0.5"></i>';
+        let icon = '<i class="fa-solid fa-circle-info text-teal-400 text-sm mt-0.5"></i>';
 
         if (type === 'success') {
             bgStyle = 'bg-emerald-950/95 text-emerald-100 border-emerald-700/80 shadow-emerald-950/40';
@@ -424,23 +427,23 @@
             const currentIdx = STATUS_FLOW.findIndex(s => s.key === order.status_pengerjaan);
 
             const statusColors = {
-                'Diterima': 'bg-blue-100 text-blue-700',
+                'Diterima': 'bg-teal-100 text-teal-800',
                 'Dicuci': 'bg-cyan-100 text-cyan-700',
                 'Disetrika': 'bg-purple-100 text-purple-700',
                 'Siap Diambil/Diantar': 'bg-amber-100 text-amber-700',
                 'Selesai': 'bg-emerald-100 text-emerald-700'
             };
-            const badgeColor = statusColors[order.status_pengerjaan] || 'bg-slate-100 text-slate-700';
+            const badgeColor = statusColors[order.status_pengerjaan] || 'bg-slate-100 text-stone-700';
 
             const timelineHtml = STATUS_FLOW.map((step, idx) => {
                 const isCompleted = idx <= currentIdx;
                 const isCurrent = idx === currentIdx;
                 const dotClass = isCurrent
-                    ? 'bg-blue-600 text-white ring-4 ring-blue-100 shadow'
-                    : (isCompleted ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-400');
+                    ? 'bg-teal-700 text-white ring-4 ring-teal-100 shadow'
+                    : (isCompleted ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-stone-400');
                 const textClass = isCurrent
-                    ? 'text-blue-700 font-bold'
-                    : (isCompleted ? 'text-slate-800 font-medium' : 'text-slate-400');
+                    ? 'text-teal-800 font-bold'
+                    : (isCompleted ? 'text-stone-800 font-medium' : 'text-stone-400');
 
                 return `
                     <div class="relative flex items-start space-x-3">
@@ -449,28 +452,28 @@
                         </div>
                         <div>
                             <p class="text-xs ${textClass}">${step.label}</p>
-                            ${isCurrent ? `<span class="inline-block text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full mt-0.5 animate-pulse">Sedang dalam tahap ini</span>` : ''}
+                            ${isCurrent ? `<span class="inline-block text-[10px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full mt-0.5 animate-pulse">Sedang dalam tahap ini</span>` : ''}
                         </div>
                     </div>
                 `;
             }).join('');
 
             const rincianRows = (order.rincian_item || []).map(item => `
-                <tr class="hover:bg-slate-50">
+                <tr class="hover:bg-stone-50">
                     <td class="py-2 font-medium">${escapeHtml(item.jenis)}</td>
                     <td class="py-2 text-center">${item.jumlah}</td>
-                    <td class="py-2 text-slate-500">${escapeHtml(item.ciri_barang || '-')}</td>
+                    <td class="py-2 text-stone-500">${escapeHtml(item.ciri_barang || '-')}</td>
                 </tr>
             `).join('');
 
             return `
-                <div class="bg-white border ${order.is_verified ? 'border-blue-300 ring-2 ring-blue-50' : 'border-slate-200/80'} rounded-3xl p-4 shadow-xs space-y-3">
+                <div class="bg-white border ${order.is_verified ? 'border-teal-300 ring-2 ring-teal-50' : 'border-stone-200/80'} rounded-3xl p-4 shadow-xs space-y-3">
                     <!-- Header Kartu (Bisa Diklik untuk Expand/Collapse) -->
                     <div onclick="toggleOrderExpand(${order.id})" class="cursor-pointer select-none space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center space-x-1.5 flex-wrap">
-                                ${isNewest ? `<span class="text-[9px] font-bold uppercase tracking-wider bg-indigo-600 text-white px-2 py-0.5 rounded-full">Terbaru</span>` : ''}
-                                <span class="text-[11px] font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200">
+                                ${isNewest ? `<span class="text-[9px] font-bold uppercase tracking-wider bg-teal-700 text-white px-2 py-0.5 rounded-full">Terbaru</span>` : ''}
+                                <span class="text-[11px] font-mono font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-lg border border-teal-200">
                                     ${escapeHtml(order.no_pesanan_tampil)}
                                 </span>
                             </div>
@@ -481,50 +484,50 @@
 
                         <div class="flex items-center justify-between text-xs">
                             <div>
-                                <p class="font-bold text-slate-800">${escapeHtml(order.nama_pelanggan)}</p>
-                                <p class="text-[11px] text-slate-500">${escapeHtml(order.tanggal_titip)} • ${escapeHtml(order.jenis_layanan)} (${order.berat} kg)</p>
+                                <p class="font-bold text-stone-800">${escapeHtml(order.nama_pelanggan)}</p>
+                                <p class="text-[11px] text-stone-500">${escapeHtml(order.tanggal_titip)} • ${escapeHtml(order.jenis_layanan)} (${order.berat} kg)</p>
                             </div>
-                            <div class="text-slate-400 text-xs pl-2">
+                            <div class="text-stone-400 text-xs pl-2">
                                 <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}"></i>
                             </div>
                         </div>
                     </div>
 
                     <!-- Detail Body (Expandable) -->
-                    <div class="order-detail-body space-y-3 pt-2 border-t border-slate-100 ${isExpanded ? '' : 'hidden'}" data-order-id="${order.id}">
+                    <div class="order-detail-body space-y-3 pt-2 border-t border-stone-100 ${isExpanded ? '' : 'hidden'}" data-order-id="${order.id}">
 
                         <!-- Ringkasan Info -->
-                        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/80 text-xs space-y-1.5">
+                        <div class="bg-stone-50 rounded-2xl p-3 border border-stone-200/80 text-xs space-y-1.5">
                             ${order.is_verified ? `
-                                <div class="text-center border-b border-dashed border-slate-200 pb-2 mb-2">
-                                    <p class="text-[11px] font-extrabold text-slate-800">NOTA DIGITAL RAISYA LAUNDRY</p>
-                                    <p class="text-[10px] text-slate-500">Jl. Regalia RT. 06/04 No. 14 Kel. Susukan Kec. Ciracas</p>
+                                <div class="text-center border-b border-dashed border-stone-200 pb-2 mb-2">
+                                    <p class="text-[11px] font-extrabold text-stone-800">NOTA DIGITAL RAISYA LAUNDRY</p>
+                                    <p class="text-[10px] text-stone-500">Jl. Regalia RT. 06/04 No. 14 Kel. Susukan Kec. Ciracas</p>
                                 </div>
                             ` : ''}
                             <div class="flex justify-between">
-                                <span class="text-slate-500">Nomor Pesanan</span>
-                                <span class="font-mono font-bold text-slate-800">${escapeHtml(order.no_pesanan_tampil)}</span>
+                                <span class="text-stone-500">Nomor Pesanan</span>
+                                <span class="font-mono font-bold text-stone-800">${escapeHtml(order.no_pesanan_tampil)}</span>
                             </div>
                             <div class="flex justify-between">
-                                <span class="text-slate-500">Nama Pelanggan</span>
-                                <span class="font-bold text-slate-800">${escapeHtml(order.nama_pelanggan)}</span>
+                                <span class="text-stone-500">Nama Pelanggan</span>
+                                <span class="font-bold text-stone-800">${escapeHtml(order.nama_pelanggan)}</span>
                             </div>
                             <div class="flex justify-between">
-                                <span class="text-slate-500">Alamat</span>
-                                <span class="font-medium text-slate-700 text-right max-w-[60%]">${escapeHtml(order.alamat_pelanggan)}</span>
+                                <span class="text-stone-500">Alamat</span>
+                                <span class="font-medium text-stone-700 text-right max-w-[60%]">${escapeHtml(order.alamat_pelanggan)}</span>
                             </div>
                             <div class="flex justify-between">
-                                <span class="text-slate-500">Estimasi Selesai</span>
-                                <span class="font-semibold text-blue-700">${escapeHtml(order.estimasi_selesai)}</span>
+                                <span class="text-stone-500">Estimasi Selesai</span>
+                                <span class="font-semibold text-teal-800">${escapeHtml(order.estimasi_selesai)}</span>
                             </div>
                             <div class="flex justify-between">
-                                <span class="text-slate-500">Pembaruan Terakhir</span>
-                                <span class="font-medium text-slate-600">${escapeHtml(order.waktu_pembaruan)}</span>
+                                <span class="text-stone-500">Pembaruan Terakhir</span>
+                                <span class="font-medium text-stone-600">${escapeHtml(order.waktu_pembaruan)}</span>
                             </div>
                             ${order.is_verified ? `
-                                <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-sm font-bold">
-                                    <span class="text-slate-700">Total Pembayaran</span>
-                                    <span class="text-blue-700 font-extrabold">Rp ${Number(order.total_harga || 0).toLocaleString('id-ID')}</span>
+                                <div class="pt-2 border-t border-stone-200 flex justify-between items-center text-sm font-bold">
+                                    <span class="text-stone-700">Total Pembayaran</span>
+                                    <span class="text-teal-800 font-extrabold">Rp ${Number(order.total_harga || 0).toLocaleString('id-ID')}</span>
                                 </div>
                             ` : ''}
                         </div>
@@ -548,9 +551,9 @@
                         ` : ''}
 
                         <!-- Timeline Tahapan Pengerjaan -->
-                        <div class="bg-white border border-slate-200/80 rounded-2xl p-3.5">
-                            <h4 class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-3 flex items-center">
-                                <i class="fa-solid fa-timeline text-blue-600 mr-1.5"></i> Tahapan Pengerjaan
+                        <div class="bg-white border border-stone-200/80 rounded-2xl p-3.5">
+                            <h4 class="text-[11px] font-bold text-stone-600 uppercase tracking-wider mb-3 flex items-center">
+                                <i class="fa-solid fa-timeline text-teal-700 mr-1.5"></i> Tahapan Pengerjaan
                             </h4>
                             <div class="relative pl-6 space-y-4 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
                                 ${timelineHtml}
@@ -573,28 +576,28 @@
 
                         <!-- Foto & Rincian Item (Hanya jika terverifikasi) -->
                         ${order.is_verified && order.foto ? `
-                            <div class="bg-white border border-slate-200/80 rounded-2xl p-3.5 space-y-2">
-                                <h4 class="text-[11px] font-bold text-slate-600 uppercase tracking-wider flex items-center">
-                                    <i class="fa-solid fa-camera text-blue-600 mr-1.5"></i> Foto Bukti Cucian
+                            <div class="bg-white border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                                <h4 class="text-[11px] font-bold text-stone-600 uppercase tracking-wider flex items-center">
+                                    <i class="fa-solid fa-camera text-teal-700 mr-1.5"></i> Foto Bukti Cucian
                                 </h4>
-                                <img src="uploads/${encodeURIComponent(order.foto)}" alt="Foto Bukti Cucian" class="w-full max-h-52 object-cover rounded-xl border border-slate-200">
+                                <img src="uploads/${encodeURIComponent(order.foto)}" alt="Foto Bukti Cucian" class="w-full max-h-52 object-cover rounded-xl border border-stone-200">
                             </div>
                         ` : ''}
 
                         ${order.is_verified && order.rincian_item && order.rincian_item.length > 0 ? `
-                            <div class="bg-white border border-slate-200/80 rounded-2xl p-3.5">
-                                <h4 class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2 flex items-center">
-                                    <i class="fa-solid fa-list-check text-blue-600 mr-1.5"></i> Rincian Item Cucian
+                            <div class="bg-white border border-stone-200/80 rounded-2xl p-3.5">
+                                <h4 class="text-[11px] font-bold text-stone-600 uppercase tracking-wider mb-2 flex items-center">
+                                    <i class="fa-solid fa-list-check text-teal-700 mr-1.5"></i> Rincian Item Cucian
                                 </h4>
                                 <table class="w-full text-left text-xs">
                                     <thead>
-                                        <tr class="border-b border-slate-200 text-slate-400">
+                                        <tr class="border-b border-stone-200 text-stone-400">
                                             <th class="pb-1.5 font-medium">Jenis</th>
                                             <th class="pb-1.5 font-medium text-center">Jml</th>
                                             <th class="pb-1.5 font-medium">Ciri Barang</th>
                                         </tr>
                                     </thead>
-                                    <tbody class="divide-y divide-slate-100 text-slate-700">${rincianRows}</tbody>
+                                    <tbody class="divide-y divide-slate-100 text-stone-700">${rincianRows}</tbody>
                                 </table>
                             </div>
                         ` : ''}
@@ -730,18 +733,18 @@
 
 <!-- MODAL SCAN QR CODE -->
 <div id="modalScanQR" class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 hidden backdrop-blur-xs">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3.5 border border-slate-100">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3.5 border border-stone-100">
         <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2.5">
-                <div class="w-9 h-9 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
+                <div class="w-9 h-9 bg-teal-50 text-teal-700 rounded-xl flex items-center justify-center">
                     <i class="fa-solid fa-qrcode"></i>
                 </div>
                 <div>
-                    <h3 class="text-sm font-bold text-slate-800">Scan QR Nota Laundry</h3>
-                    <p class="text-[11px] text-slate-500" id="qrScannerStatus">Menyiapkan kamera...</p>
+                    <h3 class="text-sm font-bold text-stone-800">Scan QR Nota Laundry</h3>
+                    <p class="text-[11px] text-stone-500" id="qrScannerStatus">Menyiapkan kamera...</p>
                 </div>
             </div>
-            <button type="button" onclick="closeQrScanner()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+            <button type="button" onclick="closeQrScanner()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-stone-500 flex items-center justify-center transition">
                 <i class="fa-solid fa-times text-xs"></i>
             </button>
         </div>
@@ -749,12 +752,12 @@
         <div id="qrReader" class="w-full rounded-2xl overflow-hidden bg-slate-900 min-h-[240px]"></div>
 
         <div class="pt-1 space-y-2">
-            <label class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center justify-center space-x-2 cursor-pointer transition">
+            <label class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-stone-700 font-semibold text-xs flex items-center justify-center space-x-2 cursor-pointer transition">
                 <i class="fa-solid fa-image"></i>
                 <span>Atau Pilih Gambar QR dari Galeri</span>
                 <input type="file" accept="image/*" class="hidden" onchange="scanQrFromFile(this)">
             </label>
-            <button type="button" onclick="closeQrScanner()" class="w-full py-2 px-3 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50 transition">
+            <button type="button" onclick="closeQrScanner()" class="w-full py-2 px-3 rounded-xl border border-stone-200 text-stone-600 font-semibold text-xs hover:bg-stone-50 transition">
                 Tutup
             </button>
         </div>
