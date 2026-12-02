@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Nota Digital & Cek Status - Raisya Laundry</title>
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/logo-raisya.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -119,9 +121,7 @@
     <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-4 sticky top-0 z-30 shadow-md flex-shrink-0">
         <div class="flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm text-white shadow-inner">
-                    <i class="fa-solid fa-shirt text-base"></i>
-                </div>
+                <img src="assets/img/logo-raisya.png" alt="Raisya Laundry" class="w-9 h-9 rounded-xl shadow-inner object-cover border border-white/25">
                 <div>
                     <h1 class="text-base font-bold leading-tight">Raisya Laundry</h1>
                     <p class="text-[11px] text-blue-100 font-medium">Lacak Status & Riwayat Cucian</p>

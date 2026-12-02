@@ -10,6 +10,8 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Raisya Laundry - Sistem Pengelolaan Laundry</title>
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/logo-raisya.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -153,9 +155,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     <header class="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white p-4 sticky top-0 z-30 shadow-md flex-shrink-0">
         <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2.5">
-                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm text-white shadow-inner">
-                    <i class="fa-solid fa-soap text-lg"></i>
-                </div>
+                <img src="assets/img/logo-raisya.png" alt="Raisya Laundry" class="w-9 h-9 rounded-xl shadow-inner object-cover border border-white/25">
                 <div>
                     <h1 class="text-base font-bold tracking-tight">Raisya Laundry</h1>
                     <p class="text-[11px] text-blue-100 font-medium">Bersih, Wangi & Rapih</p>
@@ -192,9 +192,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         <!-- ========================================================== -->
         <div id="viewLogin" class="py-6 space-y-6">
             <div class="text-center space-y-2">
-                <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl mx-auto flex items-center justify-center text-2xl shadow-sm border border-blue-100">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
+                <img src="assets/img/logo-raisya.png" alt="Logo Raisya Laundry" class="w-16 h-16 rounded-2xl mx-auto shadow-md border border-blue-100 object-cover">
                 <h2 class="text-xl font-bold text-slate-800">Masuk ke Raisya Laundry</h2>
                 <p class="text-xs text-slate-500 max-w-xs mx-auto">
                     Khusus Pemilik & Petugas Operasional. Pelanggan dapat langsung cek status cucian tanpa login.
