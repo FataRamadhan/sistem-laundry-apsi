@@ -75,16 +75,21 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
         @media (max-width: 639px) {
             body {
                 background-color: #ffffff;
-                min-height: 100vh;
+                height: 100vh;
+                height: 100dvh;
+                overflow: hidden;
             }
             .phone-bezel {
                 width: 100%;
-                min-height: 100vh;
+                height: 100vh;
+                height: 100dvh;
                 border: none;
                 border-radius: 0;
                 box-shadow: none;
+                overflow: hidden;
                 display: flex;
                 flex-direction: column;
+                position: relative;
             }
             .phone-status-bar {
                 display: none !important;
@@ -185,7 +190,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
     </header>
 
     <!-- CONTENT SCROLLABLE AREA -->
-    <main class="flex-1 overflow-y-auto p-4 hide-scrollbar relative bg-slate-50/50 pb-24" id="mainAppContent">
+    <main class="flex-1 overflow-y-auto p-4 hide-scrollbar relative bg-slate-50/50 pb-6" id="mainAppContent">
         <?php if (!$currentUser): ?>
         <!-- ========================================================== -->
         <!-- VIEW: LOGIN PENGGUNA (D6 Akun Pengguna) -->
@@ -690,7 +695,7 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 
     <!-- BOTTOM NAVIGATION BAR (Khusus Pengguna Login) -->
     <?php if ($currentUser): ?>
-    <nav class="absolute bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 flex-shrink-0">
+    <nav class="relative z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 flex-shrink-0 shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
         <div class="flex items-center justify-around py-1.5">
             <?php if ($currentUser['peran'] === 'Pemilik'): ?>
                 <button onclick="switchTab('tabDashboard')" id="navDashboard" class="nav-item active flex flex-col items-center text-blue-600 py-1 px-2 transition active:scale-90">

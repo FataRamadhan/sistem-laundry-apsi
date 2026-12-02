@@ -67,16 +67,21 @@
         @media (max-width: 639px) {
             body {
                 background-color: #ffffff;
-                min-height: 100vh;
+                height: 100vh;
+                height: 100dvh;
+                overflow: hidden;
             }
             .phone-bezel {
                 width: 100%;
-                min-height: 100vh;
+                height: 100vh;
+                height: 100dvh;
                 border: none;
                 border-radius: 0;
                 box-shadow: none;
+                overflow: hidden;
                 display: flex;
                 flex-direction: column;
+                position: relative;
             }
             .phone-status-bar {
                 display: none !important;
