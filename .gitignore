@@ -4,3 +4,10 @@ uploads/*.jpg
 uploads/*.jpeg
 uploads/*.png
 uploads/*.webp
+
+# Build artifacts Android
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+*.apk
