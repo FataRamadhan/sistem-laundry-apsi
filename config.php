@@ -1,22 +1,76 @@
 <?php
 // config.php - Konfigurasi Database & Helper Sistem Laundry APSI
 
+// Set zona waktu ke WIB (Asia/Jakarta) agar konsisten di hosting maupun lokal
+date_default_timezone_set('Asia/Jakarta');
+
 // Pastikan session aktif
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Konfigurasi Database XAMPP Default
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'db_laundry_apsi');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_PORT', 3306);
+// Loader file .env ringan tanpa Composer (kompatibel penuh dengan InfinityFree & XAMPP)
+function loadEnvFile($path) {
+    if (!file_exists($path)) {
+        return;
+    }
+    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        $trimmed = trim($line);
+        if ($trimmed === '' || strpos($trimmed, '#') === 0 || strpos($trimmed, '=') === false) {
+            continue;
+        }
+        list($name, $value) = explode('=', $trimmed, 2);
+        $name = trim($name);
+        $value = trim($value);
+        // Hapus tanda kutip pembungkus jika ada
+        if ((substr($value, 0, 1) === '"' && substr($value, -1) === '"') ||
+            (substr($value, 0, 1) === "'" && substr($value, -1) === "'")) {
+            $value = substr($value, 1, -1);
+        }
+        $_ENV[$name] = $value;
+        putenv("$name=$value");
+    }
+}
 
-// Folder Upload Foto Cucian Tanpa Pemilik (D4)
+loadEnvFile(__DIR__ . '/.env');
+
+function envValue($key, $default = '') {
+    if (isset($_ENV[$key])) {
+        return $_ENV[$key];
+    }
+    $val = getenv($key);
+    return ($val !== false) ? $val : $default;
+}
+
+// Deteksi lingkungan: Lokal (XAMPP) vs Hosting (InfinityFree)
+$httpHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$isLocal  = (
+    strpos($httpHost, 'localhost') !== false ||
+    strpos($httpHost, '127.0.0.1') !== false ||
+    php_sapi_name() === 'cli'
+);
+
+if ($isLocal) {
+    // Konfigurasi Database XAMPP Lokal dari .env
+    define('DB_HOST', envValue('LOCAL_DB_HOST', 'localhost'));
+    define('DB_NAME', envValue('LOCAL_DB_NAME', 'db_laundry_apsi'));
+    define('DB_USER', envValue('LOCAL_DB_USER', 'root'));
+    define('DB_PASS', envValue('LOCAL_DB_PASS', ''));
+    define('DB_PORT', (int)envValue('LOCAL_DB_PORT', 3306));
+} else {
+    // Konfigurasi Database Hosting InfinityFree dari .env
+    define('DB_HOST', envValue('PROD_DB_HOST'));
+    define('DB_NAME', envValue('PROD_DB_NAME'));
+    define('DB_USER', envValue('PROD_DB_USER'));
+    define('DB_PASS', envValue('PROD_DB_PASS'));
+    define('DB_PORT', (int)envValue('PROD_DB_PORT', 3306));
+}
+
+// Folder Upload Foto Cucian Tanpa Pemilik (D4) & Pesanan (D2)
 define('UPLOAD_DIR', __DIR__ . '/uploads/');
 if (!file_exists(UPLOAD_DIR)) {
-    mkdir(UPLOAD_DIR, 0777, true);
+    @mkdir(UPLOAD_DIR, 0755, true);
 }
 
 // Koneksi PDO

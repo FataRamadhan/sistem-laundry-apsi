@@ -1,0 +1,6 @@
+# Jangan push file rahasia ke GitHub
+.env
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.png
+uploads/*.webp

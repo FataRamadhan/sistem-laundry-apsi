@@ -1,0 +1,7 @@
+# Lindungi file sensitif agar tidak bisa diakses langsung lewat browser
+<FilesMatch "^\.env|\.sql$|\.git">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+Options -Indexes
