@@ -11,7 +11,7 @@ on:
 
 jobs:
   build-apk:
-    name: Build Debug APK
+    name: Build Signed Release APK
     runs-on: ubuntu-latest
 
     steps:
@@ -29,16 +29,45 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build APK dengan Gradle
+      - name: Siapkan Release Keystore
+        env:
+          SECRET_KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          SECRET_KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECRET_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$SECRET_KS_B64" ]; then
+            echo "$SECRET_KS_B64" | base64 -d > android/app/release.keystore
+            echo "RELEASE_STORE_FILE=release.keystore" >> $GITHUB_ENV
+            echo "RELEASE_STORE_PASSWORD=$SECRET_KS_PASS" >> $GITHUB_ENV
+            echo "RELEASE_KEY_ALIAS=$SECRET_KEY_ALIAS" >> $GITHUB_ENV
+            echo "RELEASE_KEY_PASSWORD=$SECRET_KEY_PASS" >> $GITHUB_ENV
+            echo "Menggunakan Release Keystore dari GitHub Secrets."
+          else
+            # Fallback otomatis jika GitHub Secrets keystore belum diisi
+            keytool -genkeypair -v \
+              -keystore android/app/release.keystore \
+              -alias raisyalaundry \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass RaisyaRelease2026 -keypass RaisyaRelease2026 \
+              -dname "CN=Raisya Laundry, OU=APSI, O=STT Terpadu Nurul Fikri, L=Depok, S=Jawa Barat, C=ID"
+            echo "RELEASE_STORE_FILE=release.keystore" >> $GITHUB_ENV
+            echo "RELEASE_STORE_PASSWORD=RaisyaRelease2026" >> $GITHUB_ENV
+            echo "RELEASE_KEY_ALIAS=raisyalaundry" >> $GITHUB_ENV
+            echo "RELEASE_KEY_PASSWORD=RaisyaRelease2026" >> $GITHUB_ENV
+            echo "PERHATIAN: Menggunakan Release Keystore otomatis. Untuk signature tetap antar build, tambahkan KEYSTORE_BASE64 di GitHub Secrets."
+          fi
+
+      - name: Build Signed Release APK dengan Gradle
         working-directory: android
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleRelease --no-daemon
 
       - name: Rename file APK menjadi Raisya-Laundry.apk
-        run: mv android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Raisya-Laundry.apk
+        run: mv android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/Raisya-Laundry.apk
 
-      - name: Upload APK ke GitHub Actions Artifacts
+      - name: Upload Signed Release APK ke GitHub Actions Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Raisya-Laundry-APK
-          path: android/app/build/outputs/apk/debug/Raisya-Laundry.apk
+          path: android/app/build/outputs/apk/release/Raisya-Laundry.apk
           retention-days: 90
