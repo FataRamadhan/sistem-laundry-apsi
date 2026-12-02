@@ -20,6 +20,7 @@
         }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="assets/js/html5-qrcode.min.js"></script>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -156,11 +157,18 @@
                     </div>
                 </div>
 
-                <button type="submit" id="btnSubmit" 
-                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-md shadow-blue-500/20 active:scale-[0.98] transition flex items-center justify-center space-x-2 text-xs">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <span>Cek Status & Riwayat</span>
-                </button>
+                <div class="grid grid-cols-12 gap-2">
+                    <button type="submit" id="btnSubmit" 
+                            class="col-span-7 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-3 rounded-xl shadow-md shadow-blue-500/20 active:scale-[0.98] transition flex items-center justify-center space-x-1.5 text-xs">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Cek Status</span>
+                    </button>
+                    <button type="button" onclick="openQrScanner()" 
+                            class="col-span-5 bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-3 rounded-xl shadow-md active:scale-[0.98] transition flex items-center justify-center space-x-1.5 text-xs">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>Scan QR</span>
+                    </button>
+                </div>
             </form>
         </div>
 
@@ -624,7 +632,129 @@
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
     }
+
+    // ----------------------------------------------------------------
+    // QR CODE CAMERA & IMAGE SCANNER
+    // ----------------------------------------------------------------
+    let html5QrScanner = null;
+
+    async function openQrScanner() {
+        const modal = document.getElementById('modalScanQR');
+        const statusMsg = document.getElementById('qrScannerStatus');
+        modal.classList.remove('hidden');
+        statusMsg.innerText = 'Menyalakan kamera...';
+
+        try {
+            if (!html5QrScanner) {
+                html5QrScanner = new Html5Qrcode('qrReader');
+            }
+            await html5QrScanner.start(
+                { facingMode: 'environment' },
+                { fps: 10, qrbox: { width: 220, height: 220 } },
+                (decodedText) => {
+                    handleQrScanned(decodedText);
+                },
+                () => {}
+            );
+            statusMsg.innerText = 'Arahkan kamera ke QR Code pada Nota Laundry.';
+        } catch (err) {
+            statusMsg.innerText = 'Kamera tidak tersedia atau izin ditolak. Anda tetap bisa memilih foto QR dari galeri.';
+        }
+    }
+
+    async function closeQrScanner() {
+        const modal = document.getElementById('modalScanQR');
+        modal.classList.add('hidden');
+        if (html5QrScanner) {
+            try {
+                if (html5QrScanner.isScanning) {
+                    await html5QrScanner.stop();
+                }
+            } catch (e) {}
+        }
+    }
+
+    async function scanQrFromFile(input) {
+        if (!input.files || !input.files[0]) return;
+        const file = input.files[0];
+        try {
+            if (!html5QrScanner) {
+                html5QrScanner = new Html5Qrcode('qrReader');
+            }
+            if (html5QrScanner.isScanning) {
+                await html5QrScanner.stop();
+            }
+            const decodedText = await html5QrScanner.scanFile(file, true);
+            handleQrScanned(decodedText);
+        } catch (err) {
+            showToast('QR Code tidak terbaca pada gambar tersebut.', 'error', 'Gagal Membaca QR');
+        } finally {
+            input.value = '';
+        }
+    }
+
+    async function handleQrScanned(decodedText) {
+        await closeQrScanner();
+
+        try {
+            const parsedUrl = new URL(decodedText);
+            const qrHp = parsedUrl.searchParams.get('no_hp');
+            const qrNoPesanan = parsedUrl.searchParams.get('no_pesanan');
+
+            if (qrHp) {
+                document.getElementById('no_hp').value = qrHp;
+                verifiedOrderNo = qrNoPesanan || '';
+                showToast('QR Nota terbaca! Membuka detail pesanan...', 'success', 'Scan Berhasil');
+                fetchOrderStatus();
+                return;
+            }
+        } catch (e) {
+            // Jika QR bukan URL, cek apakah berisi nomor pesanan (LND-...)
+            const trimmed = (decodedText || '').trim();
+            if (trimmed.toUpperCase().startsWith('LND-') && document.getElementById('no_hp').value.trim()) {
+                verifiedOrderNo = trimmed.toUpperCase();
+                showToast('Nomor Pesanan terbaca dari QR!', 'success');
+                fetchOrderStatus();
+                return;
+            }
+        }
+
+        showToast('QR Code tidak dikenali sebagai QR Nota Raisya Laundry.', 'warning');
+    }
 </script>
+
+<!-- MODAL SCAN QR CODE -->
+<div id="modalScanQR" class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 hidden backdrop-blur-xs">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3.5 border border-slate-100">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-9 h-9 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800">Scan QR Nota Laundry</h3>
+                    <p class="text-[11px] text-slate-500" id="qrScannerStatus">Menyiapkan kamera...</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeQrScanner()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+                <i class="fa-solid fa-times text-xs"></i>
+            </button>
+        </div>
+
+        <div id="qrReader" class="w-full rounded-2xl overflow-hidden bg-slate-900 min-h-[240px]"></div>
+
+        <div class="pt-1 space-y-2">
+            <label class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center justify-center space-x-2 cursor-pointer transition">
+                <i class="fa-solid fa-image"></i>
+                <span>Atau Pilih Gambar QR dari Galeri</span>
+                <input type="file" accept="image/*" class="hidden" onchange="scanQrFromFile(this)">
+            </label>
+            <button type="button" onclick="closeQrScanner()" class="w-full py-2 px-3 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50 transition">
+                Tutup
+            </button>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
