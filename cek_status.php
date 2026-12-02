@@ -180,6 +180,22 @@
             </form>
         </div>
 
+        <!-- Banner Info Barang Tertinggal (Otomatis muncul jika ada data D4 berstatus 'Ditemukan') -->
+        <div id="lostFoundBanner" class="hidden mb-4 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-start space-x-2.5">
+                <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i class="fa-solid fa-basket-shopping text-xs"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-amber-900">Barang Tertinggal Ditemukan (<span id="lostFoundCount">0</span>)</p>
+                    <p class="text-[11px] text-amber-700 leading-snug">Merasa ada pakaian tertinggal? Cek & ajukan klaim kepemilikan.</p>
+                </div>
+            </div>
+            <button type="button" onclick="openLostFoundModal()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap transition active:scale-95">
+                Cek Daftar
+            </button>
+        </div>
+
         <!-- Alert Pesan Error / Tidak Tersedia Sesuai DFD Revisi -->
         <div id="alertContainer" class="hidden mb-4">
             <div class="bg-rose-50 border border-rose-200 rounded-3xl p-4 text-center">
@@ -729,7 +745,209 @@
 
         showToast('QR Code tidak dikenali sebagai QR Nota Raisya Laundry.', 'warning');
     }
+
+    // ----------------------------------------------------------------
+    // BARANG TERTINGGAL (D4 PUBLIK TERSAMAR & KLAIM 2-LAPIS)
+    // ----------------------------------------------------------------
+    let publicLostItemsCache = [];
+
+    async function checkLostFoundBanner() {
+        try {
+            const res = await fetch('api/cucian_hilang.php?public=1');
+            const json = await res.json();
+            if (json.success && json.total > 0) {
+                publicLostItemsCache = json.data;
+                document.getElementById('lostFoundCount').innerText = json.total;
+                document.getElementById('lostFoundBanner').classList.remove('hidden');
+            } else {
+                publicLostItemsCache = [];
+                document.getElementById('lostFoundBanner').classList.add('hidden');
+            }
+        } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', checkLostFoundBanner);
+
+    function openLostFoundModal() {
+        const listEl = document.getElementById('lostFoundPublicList');
+        if (publicLostItemsCache.length === 0) {
+            listEl.innerHTML = '<p class="text-xs text-stone-400 text-center py-4">Tidak ada barang tertinggal saat ini.</p>';
+        } else {
+            listEl.innerHTML = publicLostItemsCache.map(item => `
+                <div class="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="text-stone-500 font-medium"><i class="fa-regular fa-calendar mr-1"></i> Ditemukan: ${escapeHtml(item.waktu_ditemukan)}</span>
+                        ${item.sedang_diklaim
+                            ? '<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold text-[10px]">Menunggu Verifikasi</span>'
+                            : '<span class="bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full font-bold text-[10px]">Tersedia</span>'}
+                    </div>
+                    <p class="text-xs font-bold text-stone-800">${escapeHtml(item.petunjuk_umum)}</p>
+                    <p class="text-[10px] text-stone-500 italic">Foto & ciri lengkap disembunyikan untuk mencegah klaim palsu.</p>
+                    <button type="button" onclick="openClaimFormModal(${item.id}, '${escapeHtml(item.petunjuk_umum).replace(/'/g, "\\'")}')"
+                            class="w-full py-2 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs transition active:scale-95">
+                        Ajukan Klaim Barang Ini
+                    </button>
+                </div>
+            `).join('');
+        }
+        document.getElementById('modalBarangTertinggal').classList.remove('hidden');
+    }
+
+    function closeLostFoundModal() {
+        document.getElementById('modalBarangTertinggal').classList.add('hidden');
+    }
+
+    function openClaimFormModal(id, hint) {
+        document.getElementById('claimItemId').value = id;
+        document.getElementById('claimItemHint').innerText = hint;
+        const hpVal = document.getElementById('no_hp').value.trim();
+        if (hpVal) {
+            document.getElementById('claimNoHp').value = hpVal;
+        }
+        document.getElementById('claimNoPesanan').value = verifiedOrderNo || '';
+        document.getElementById('claimCiriBarang').value = '';
+        document.getElementById('claimWaSuccessBox').classList.add('hidden');
+        document.getElementById('formKlaimBarang').classList.remove('hidden');
+
+        closeLostFoundModal();
+        document.getElementById('modalKlaimBarang').classList.remove('hidden');
+    }
+
+    function closeClaimFormModal() {
+        document.getElementById('modalKlaimBarang').classList.add('hidden');
+    }
+
+    async function submitClaimBarang() {
+        const id = document.getElementById('claimItemId').value;
+        const noHp = document.getElementById('claimNoHp').value.trim();
+        const noPesanan = document.getElementById('claimNoPesanan').value.trim();
+        const ciri = document.getElementById('claimCiriBarang').value.trim();
+        const btn = document.getElementById('btnSubmitClaim');
+
+        if (!noHp || ciri.length < 5) {
+            showToast('Isi Nomor HP dan ciri khusus barang (minimal 5 karakter).', 'warning');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memvalidasi...</span>';
+
+        try {
+            const res = await fetch('api/cucian_hilang.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'klaim',
+                    id: id,
+                    no_hp: noHp,
+                    no_pesanan: noPesanan,
+                    ciri_klaim: ciri
+                })
+            });
+            const json = await res.json();
+
+            if (json.success) {
+                showToast('Klaim tercatat! Pemilik akan memverifikasi dengan foto asli.', 'success', 'Klaim Terkirim');
+                document.getElementById('formKlaimBarang').classList.add('hidden');
+                document.getElementById('claimWaLink').href = json.data.wa_url;
+                document.getElementById('claimWaSuccessBox').classList.remove('hidden');
+                checkLostFoundBanner();
+            } else {
+                showToast(json.message || 'Validasi klaim gagal.', 'error', 'Ditolak');
+            }
+        } catch (e) {
+            showToast('Gagal menghubungi server.', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-shield-check"></i> <span>Validasi & Ajukan Klaim</span>';
+        }
+    }
 </script>
+
+<!-- MODAL DAFTAR BARANG TERTINGGAL (PUBLIK TERSAMAR) -->
+<div id="modalBarangTertinggal" class="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4 hidden backdrop-blur-xs">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl max-h-[85vh] flex flex-col space-y-3 border border-stone-100">
+        <div class="flex items-center justify-between pb-2 border-b border-stone-200">
+            <div>
+                <h3 class="text-sm font-bold text-stone-800">Barang Tertinggal Ditemukan</h3>
+                <p class="text-[11px] text-stone-500">Data disamarkan untuk mencegah klaim palsu</p>
+            </div>
+            <button type="button" onclick="closeLostFoundModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center transition">
+                <i class="fa-solid fa-times text-xs"></i>
+            </button>
+        </div>
+
+        <div id="lostFoundPublicList" class="overflow-y-auto space-y-3 hide-scrollbar flex-1"></div>
+
+        <button type="button" onclick="closeLostFoundModal()" class="w-full py-2.5 rounded-xl border border-stone-200 text-stone-600 font-semibold text-xs hover:bg-stone-50 transition">
+            Tutup
+        </button>
+    </div>
+</div>
+
+<!-- MODAL FORM KLAIM 2-LAPIS (BLIND CHALLENGE) -->
+<div id="modalKlaimBarang" class="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4 hidden backdrop-blur-xs">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3.5 border border-stone-100">
+        <div class="flex items-center justify-between pb-2 border-b border-stone-200">
+            <div>
+                <h3 class="text-sm font-bold text-stone-800">Validasi Kepemilikan Barang</h3>
+                <p class="text-[11px] text-stone-500">Petunjuk: <strong id="claimItemHint" class="text-stone-700">-</strong></p>
+            </div>
+            <button type="button" onclick="closeClaimFormModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center transition">
+                <i class="fa-solid fa-times text-xs"></i>
+            </button>
+        </div>
+
+        <form id="formKlaimBarang" onsubmit="event.preventDefault(); submitClaimBarang();" class="space-y-3">
+            <input type="hidden" id="claimItemId">
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">1. Nomor HP Pelanggan <span class="text-rose-500">*</span></label>
+                <input type="tel" id="claimNoHp" required placeholder="Nomor HP yang pernah dipakai mencuci"
+                       class="w-full px-3 py-2 text-sm rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none">
+                <p class="text-[10px] text-stone-400 mt-0.5">Sistem memverifikasi bahwa Anda benar pelanggan Raisya Laundry.</p>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">2. Nomor Pesanan Terakhir (Opsional)</label>
+                <input type="text" id="claimNoPesanan" placeholder="Contoh: LND-20261120-001"
+                       class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none uppercase font-mono">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">3. Sebutkan Ciri Asli Barang <span class="text-rose-500">*</span></label>
+                <textarea id="claimCiriBarang" required rows="3" placeholder="Sebutkan warna, merek, ukuran, motif, atau ciri khusus agar Pemilik dapat mencocokkan dengan foto..."
+                          class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-600 outline-none resize-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="closeClaimFormModal()" class="py-2.5 rounded-xl border border-stone-200 text-stone-600 font-semibold text-xs hover:bg-stone-50">
+                    Batal
+                </button>
+                <button type="submit" id="btnSubmitClaim" class="py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-shield-check"></i>
+                    <span>Validasi & Ajukan Klaim</span>
+                </button>
+            </div>
+        </form>
+
+        <div id="claimWaSuccessBox" class="hidden space-y-3 text-center py-2">
+            <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <p class="text-xs text-stone-700 leading-relaxed">
+                Pengajuan klaim Anda sudah masuk ke sistem Pemilik Raisya Laundry. Pemilik akan mencocokkan ciri barang dengan foto asli sebelum diserahkan.
+            </p>
+            <a id="claimWaLink" href="#" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center space-x-1.5">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>Konfirmasi via WhatsApp Laundry</span>
+            </a>
+            <button type="button" onclick="closeClaimFormModal()" class="w-full py-2 rounded-xl border border-stone-200 text-stone-600 font-semibold text-xs">
+                Tutup
+            </button>
+        </div>
+    </div>
+</div>
 
 <!-- MODAL SCAN QR CODE -->
 <div id="modalScanQR" class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 hidden backdrop-blur-xs">

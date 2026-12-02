@@ -84,7 +84,12 @@ CREATE TABLE `cucian_tanpa_pemilik` (
   `foto` VARCHAR(255) DEFAULT NULL,
   `status` ENUM('Ditemukan', 'Diserahkan') NOT NULL DEFAULT 'Ditemukan',
   `waktu_ditemukan` DATETIME DEFAULT CURRENT_TIMESTAMP,
-  `waktu_diserahkan` DATETIME DEFAULT NULL
+  `waktu_diserahkan` DATETIME DEFAULT NULL,
+  `klaim_nama` VARCHAR(100) DEFAULT NULL,
+  `klaim_no_hp` VARCHAR(25) DEFAULT NULL,
+  `klaim_no_pesanan` VARCHAR(50) DEFAULT NULL,
+  `klaim_ciri` TEXT DEFAULT NULL,
+  `klaim_waktu` DATETIME DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------------------

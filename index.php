@@ -1935,11 +1935,29 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
                             </div>
                         </div>
 
+                        ${item.klaim_ciri ? `
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] space-y-1">
+                                <p class="font-bold text-amber-900 flex items-center">
+                                    <i class="fa-solid fa-user-check text-amber-600 mr-1.5"></i> Pengajuan Klaim Pelanggan
+                                </p>
+                                <p class="text-amber-800"><strong>Pengklaim:</strong> ${escapeHtml(item.klaim_nama)} (${escapeHtml(item.klaim_no_hp)})</p>
+                                <p class="text-amber-800"><strong>Ref. Pesanan:</strong> ${escapeHtml(item.klaim_no_pesanan || '-')}</p>
+                                <p class="text-amber-900 bg-white/70 p-2 rounded-lg border border-amber-200/70">
+                                    <strong>Ciri yang disebutkan:</strong> "${escapeHtml(item.klaim_ciri)}"
+                                </p>
+                            </div>
+                        ` : ''}
+
                         ${item.status === 'Ditemukan' ? `
-                            <div class="pt-2 border-t border-stone-100 text-right">
-                                <button onclick="updateStatusCucian(${item.id}, 'Diserahkan')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center space-x-1 ml-auto active:scale-95">
+                            <div class="pt-2 border-t border-stone-100 flex items-center justify-end space-x-2">
+                                ${item.klaim_ciri ? `
+                                    <button onclick="tolakKlaimCucian(${item.id})" class="bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95">
+                                        Tolak Klaim
+                                    </button>
+                                ` : ''}
+                                <button onclick="updateStatusCucian(${item.id}, 'Diserahkan')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center space-x-1 active:scale-95">
                                     <i class="fa-solid fa-hand-holding-hand"></i>
-                                    <span>Tandai Diserahkan</span>
+                                    <span>${item.klaim_ciri ? 'Cocok & Serahkan' : 'Tandai Diserahkan'}</span>
                                 </button>
                             </div>
                         ` : ''}
@@ -1991,6 +2009,36 @@ $appBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
             btn.disabled = false;
             btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> <span>Simpan Barang Tertinggal</span>';
         }
+    }
+
+    function tolakKlaimCucian(id) {
+        showConfirmDialog({
+            title: 'Tolak Pengajuan Klaim',
+            message: 'Ciri barang tidak cocok? Klaim ini akan dihapus agar barang tetap bisa diklaim pemilik aslinya.',
+            iconClass: 'fa-xmark',
+            iconColor: 'text-rose-600',
+            iconBg: 'bg-rose-50',
+            confirmBtnClass: 'bg-rose-600 hover:bg-rose-700',
+            confirmText: 'Ya, Tolak Klaim',
+            onConfirm: async () => {
+                const formData = new FormData();
+                formData.append('action', 'tolak_klaim');
+                formData.append('id', id);
+
+                try {
+                    const res = await fetch('api/cucian_hilang.php', { method: 'POST', body: formData });
+                    const json = await res.json();
+                    if (json.success) {
+                        showToast(json.message, 'info');
+                        loadCucianHilangList();
+                    } else {
+                        showToast(json.message || 'Gagal menolak klaim.', 'error');
+                    }
+                } catch (e) {
+                    showToast('Kesalahan jaringan saat menolak klaim.', 'error');
+                }
+            }
+        });
     }
 
     function updateStatusCucian(id, statusBaru) {
